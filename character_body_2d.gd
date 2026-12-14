@@ -13,6 +13,7 @@ var tiempo_ataque = 0.0
 func _ready():
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	jugador = get_tree().get_first_node_in_group("jugador")
+	Engine.time_scale = 0.1
 
 func _physics_process(delta):
 	if jugador == null:
