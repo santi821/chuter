@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cema7p2xjemnf"]
+
+[ext_resource type="Script" uid="uid://dq4j0fmrsnes4" path="res://script/atras.gd" id="1_2vy3v"]
+[ext_resource type="Script" uid="uid://cv6ovbewvyjf6" path="res://esenas/niveles/ajustes.gd" id="1_b8nof"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_falhe"]
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_6mdtd"]
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_md0xi"]
+font_size = 25
+
+[node name="ajustes" type="Control" unique_id=786431480]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b8nof")
+
+[node name="ignorar3" type="ColorRect" parent="." unique_id=1660429724]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ignorar" type="VBoxContainer" parent="." unique_id=1981885157]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -34.0
+offset_right = 104.0
+grow_vertical = 0
+
+[node name="ATRAS" type="Button" parent="ignorar" unique_id=1376383154]
+layout_mode = 2
+text = "ATRAS"
+script = ExtResource("1_2vy3v")
+
+[node name="ignorar2" type="Panel" parent="." unique_id=1671586401]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.5
+offset_top = -199.75
+offset_right = 330.5
+offset_bottom = 199.75
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=279115603]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -313.0
+offset_top = -188.5
+offset_right = 313.0
+offset_bottom = 188.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 27
+
+[node name="Titulo" type="Label" parent="VBoxContainer" unique_id=1045633538]
+layout_mode = 2
+text = "                           Ajustes"
+label_settings = SubResource("LabelSettings_falhe")
+
+[node name="HBoxResolucion" type="HBoxContainer" parent="VBoxContainer" unique_id=1534110830]
+layout_mode = 2
+
+[node name="Resolución" type="Label" parent="VBoxContainer/HBoxResolucion" unique_id=1410518749]
+layout_mode = 2
+text = "Resolucion"
+label_settings = SubResource("LabelSettings_6mdtd")
+
+[node name="OpcionResolucion" type="OptionButton" parent="VBoxContainer/HBoxResolucion" unique_id=692911782]
+layout_mode = 2
+
+[node name="HBoxVolumen" type="HBoxContainer" parent="VBoxContainer" unique_id=1510867271]
+layout_mode = 2
+
+[node name="Volumen" type="Label" parent="VBoxContainer/HBoxVolumen" unique_id=129985046]
+layout_mode = 2
+text = "Volumen"
+label_settings = SubResource("LabelSettings_md0xi")
+
+[node name="SliderVolumen" type="HSlider" parent="VBoxContainer/HBoxVolumen" unique_id=914881402]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="PantallaCompleta" type="CheckBox" parent="VBoxContainer" unique_id=1379968329]
+layout_mode = 2
+text = "Pantalla Completa"
+
+[node name="BotonAplicar" type="Button" parent="VBoxContainer" unique_id=616264697]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "APLICAR LOS CAMBIOS"
+
+[connection signal="pressed" from="ignorar/ATRAS" to="ignorar/ATRAS" method="_on_pressed"]

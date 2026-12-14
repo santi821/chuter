@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://esenas/niveles/mapa.tscn" id="1_pq8q7"]
+
+[sub_resource type="World3D" id="World3D_pyidc"]
+
+[node name="root" type="Window" unique_id=698505365]
+process_mode = 1
+auto_translate_mode = 1
+world_3d = SubResource("World3D_pyidc")
+canvas_item_default_texture_filter = 0
+audio_listener_enable_2d = true
+audio_listener_enable_3d = true
+physics_object_picking = true
+gui_embed_subwindows = true
+positional_shadow_atlas_size = 4096
+title = "chuter"
+position = Vector2i(107, 36)
+size = Vector2i(1152, 648)
+borderless = true
+min_size = Vector2i(64, 64)
+content_scale_size = Vector2i(1152, 648)
+content_scale_aspect = 1
+
+[node name="Node2D" parent="." unique_id=1543015208 instance=ExtResource("1_pq8q7")]

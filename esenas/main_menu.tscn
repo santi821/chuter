@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://ddtualdi1kjml"]
+
+[ext_resource type="Script" uid="uid://b5o0qpcgitgx6" path="res://script/main_menu.gd" id="1_fi7xo"]
+[ext_resource type="Script" uid="uid://cji71hy6nh6u3" path="res://script/play.gd" id="2_fnc5n"]
+[ext_resource type="Script" uid="uid://hpacbnjb3sod" path="res://script/ajustes.gd" id="3_8r5ar"]
+[ext_resource type="Script" uid="uid://ld10tcdb1pyo" path="res://script/quit.gd" id="4_fnc5n"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lyo2f"]
+font_size = 92
+
+[node name="main_menu" type="Control" unique_id=1308783830]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fi7xo")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1641624834]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="Label" type="Label" parent="." unique_id=11269341]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -312.0
+offset_right = 312.0
+offset_bottom = 125.0
+grow_horizontal = 2
+text = "      CHUTER"
+label_settings = SubResource("LabelSettings_lyo2f")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1560319177]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.75
+offset_top = -69.125
+offset_right = 159.75
+offset_bottom = 69.125
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="PLAY" type="Button" parent="VBoxContainer" unique_id=539776492]
+layout_mode = 2
+text = "JUGAR"
+script = ExtResource("2_fnc5n")
+
+[node name="ajustes" type="Button" parent="VBoxContainer" unique_id=23625509]
+layout_mode = 2
+text = "AJUSTES"
+script = ExtResource("3_8r5ar")
+
+[node name="quit" type="Button" parent="VBoxContainer" unique_id=562726508]
+layout_mode = 2
+text = "SALIR"
+script = ExtResource("4_fnc5n")
+
+[connection signal="pressed" from="VBoxContainer/PLAY" to="VBoxContainer/PLAY" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/ajustes" to="VBoxContainer/ajustes" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/quit" to="VBoxContainer/quit" method="_on_pressed"]

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://hi8o00tdsrq5"]
+
+[ext_resource type="Script" uid="uid://jqptdmnbfkq2" path="res://character_body_2d.gd" id="1_36gh0"]
+[ext_resource type="Texture2D" uid="uid://glm7lnpa00op" path="res://asset/pixelated-blue-sea-slug-crawling-on-transparent-background-in-game-style-underwater-creature-png.png" id="2_pgvqh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36gh0"]
+size = Vector2(66, 22)
+
+[node name="enemigo" type="CharacterBody2D" unique_id=200992169]
+collision_layer = 4
+script = ExtResource("1_36gh0")
+velocidad = 100.0
+distancia_vision = 100.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=283132889]
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("2_pgvqh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1175240045]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_36gh0")
