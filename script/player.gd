@@ -17,8 +17,13 @@ var tiempo_espera = 0.0              # cuánto falta para poder usarlo otra vez
 @onready var menu_muerte = $CanvasLayer/MenuMuerte
 @onready var boton_reintentar = $CanvasLayer/MenuMuerte/VBoxContainer/BotonReintentar
 @onready var boton_salir = $CanvasLayer/MenuMuerte/VBoxContainer/BotonSalir
-
+@onready var tiemposlow = false
+@onready var Tempo = $Timer
+@onready var efectosandevistanimagen = $"../Contenevistan"
+const ugh = preload("res://audio/nigaga.mp3")
+@onready var audioplayer =$AudioStreamPlayer2D
 func _ready():
+	Tempo.timeout.connect(_on_timer_timeout)
 	vida = vida_maxima
 	actualizar_label()
 	menu_muerte.hide()
@@ -41,7 +46,16 @@ func empezar_dash():
 func _physics_process(delta):
 	tiempo_espera -= delta
 	var direction = Input.get_vector("izquierda", "derecha", "arriba", "abajo")
-
+	if (Input.is_action_just_pressed("sandevistan") and tiemposlow==false):
+		Engine.time_scale = 0.2
+		tiemposlow = true
+		velocity /= Engine.time_scale
+		Tempo.start()
+	elif Input.is_action_just_pressed("sandevistan") and tiemposlow:
+		Engine.time_scale = 1.0
+		tiemposlow = false
+		velocity * 1
+		Tempo.stop()
 	if tiempo_dash > 0:
 		# Durante el dash se ignoran las teclas
 		tiempo_dash -= delta
@@ -93,3 +107,18 @@ func reintentar():
 
 func salir():
 	get_tree().quit()
+func create_afterimage():
+	var rastro = Sprite2D.new()
+	rastro.texture = sprite.sprite_frames.get_frame_texture(
+		sprite.animation, sprite.frame
+		)
+	efectosandevistanimagen.add_child(rastro)
+	rastro.global_position = sprite.global_position 
+	rastro.global_rotation = sprite.global_rotation
+	rastro.global_scale = sprite.global_scale
+	rastro.z_index = - 1
+	var twin = create_tween()
+	twin.tween_property(rastro, "modulate:a", 0.4, 0.5)
+	twin.tween_callback(rastro.queue_free)
+func _on_timer_timeout():
+	create_afterimage()

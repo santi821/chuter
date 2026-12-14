@@ -61,3 +61,5 @@ position = Vector2(536, 90)
 
 [node name="jugador" parent="." unique_id=938556221 instance=ExtResource("2_07wwr")]
 position = Vector2(182, 107)
+
+[node name="Contenevistan" type="Node2D" parent="." unique_id=872087276]

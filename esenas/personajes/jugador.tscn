@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2rtwmdn1rx3o"]
 
-[ext_resource type="Script" uid="uid://df3b2ocoawci1" path="res://script/character_body_2d.gd" id="1_kr5fo"]
+[ext_resource type="Script" uid="uid://df3b2ocoawci1" path="res://script/player.gd" id="1_kr5fo"]
 [ext_resource type="Texture2D" uid="uid://dgooc710ett58" path="res://asset/16x32 Run-Sheet.png" id="2_rxh4p"]
 [ext_resource type="Texture2D" uid="uid://cywxy7pw177ao" path="res://asset/coso de run13.png" id="3_6ctjm"]
 [ext_resource type="Texture2D" uid="uid://bwalwlqaveohb" path="res://asset/coso de run14.png" id="4_jpobe"]
@@ -740,6 +740,8 @@ scale = Vector2(0.58, 0.58)
 sprite_frames = SubResource("SpriteFrames_vqltd")
 animation = &"disparando"
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="escopeta" unique_id=13832059]
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=487719551]
 process_mode = 3
 
@@ -855,3 +857,8 @@ text = "salir al menu"
 [node name="BotonSalir" type="Button" parent="CanvasLayer/MenuPausa/CenterContainer/VBoxContainer" unique_id=1065798529]
 layout_mode = 2
 text = "salir al escritorio"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=342870544]
+
+[node name="Timer" type="Timer" parent="." unique_id=963172614]
+wait_time = 0.1

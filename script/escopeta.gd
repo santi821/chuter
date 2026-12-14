@@ -6,8 +6,11 @@ var puede_disparar = true
 
 @onready var sprite = $AnimatedSprite2D
 @onready var punta = $Punta
+const disparo = preload("res://audio/nigados.mp3")
+@onready var audioplayero = $AudioStreamPlayer2D
 
 func _ready():
+	audioplayero.stream = disparo
 	sprite.play("quieto")
 	sprite.animation_finished.connect(volver_a_quieto)
 
@@ -19,6 +22,7 @@ func _process(delta):
 		disparar()
 
 func disparar():
+	audioplayero.play()
 	puede_disparar = false
 	sprite.play("disparando")
 
