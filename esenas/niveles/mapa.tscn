@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c2rtwmdn1rx3o" path="res://esenas/personajes/jugador.tscn" id="2_07wwr"]
 [ext_resource type="PackedScene" uid="uid://hi8o00tdsrq5" path="res://esenas/arma y enemigos/enemigo2.0.tscn" id="3_avc3g"]
 [ext_resource type="PackedScene" uid="uid://c3hohovga5jhc" path="res://esenas/arma y enemigos/enemigo_alsador.tscn" id="4_iqkp4"]
+[ext_resource type="Script" uid="uid://lap5rp3uctx2" path="res://script/panel_debug.gd" id="5_21j7e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_07wwr"]
 texture = ExtResource("1_shl3t")
@@ -68,3 +69,6 @@ position = Vector2(182, 107)
 
 [node name="enemigo-alsador" parent="." unique_id=1832696806 instance=ExtResource("4_iqkp4")]
 position = Vector2(703, -92)
+
+[node name="panel_debug" type="CanvasLayer" parent="." unique_id=766594492]
+script = ExtResource("5_21j7e")
