@@ -49,14 +49,16 @@ func _physics_process(delta):
 	if (Input.is_action_just_pressed("sandevistan") and tiemposlow==false):
 		Engine.time_scale = 0.2
 		tiemposlow = true
-		velocity /= Engine.time_scale
-		velocity * Engine.time_scale
+		speed *= 3
 		Tempo.start()
+		sprite.speed_scale = 3.0
 	elif Input.is_action_just_pressed("sandevistan") and tiemposlow:
+		speed = 150
 		Engine.time_scale = 1.0
 		tiemposlow = false
-		
+		sprite.speed_scale = 1.0
 		Tempo.stop()
+	
 	if tiempo_dash > 0:
 		# Durante el dash se ignoran las teclas
 		tiempo_dash -= delta
@@ -119,7 +121,12 @@ func create_afterimage():
 	rastro.global_scale = sprite.global_scale
 	rastro.z_index = - 1
 	var twin = create_tween()
-	twin.tween_property(rastro, "modulate:a", 0.4, 0.5)
-	twin.tween_callback(rastro.queue_free)
+	twin.set_parallel(true)
+	twin.tween_property(rastro, "modulate:a", 0.0, 0.5)
+	twin.tween_property(rastro, "modulate:r", 0.1, 0.5)
+	twin.tween_property(rastro, "modulate:g", 1.2, 0.3)
+	twin.tween_property(rastro, "modulate:b", 1.5, 1.1)
+	twin.tween_property(rastro, "modulate:i", 2.0, 1.0)
+	twin.chain().tween_callback(rastro.queue_free)
 func _on_timer_timeout():
 	create_afterimage()
