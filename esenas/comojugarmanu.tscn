@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cq8to3ky6xecr"]
+
+[ext_resource type="Script" uid="uid://ds5s2tn8ri33j" path="res://script/VOLVER-MENU-DESDE-COMOJUGAR.gd" id="1_slo7e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_c0b73"]
+font_size = 31
+
+[sub_resource type="LabelSettings" id="LabelSettings_kmikm"]
+font_size = 37
+
+[node name="comojugarmanu" type="Control" unique_id=1245353257]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=527860433]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.25565878, 0.25565878, 0.25565878, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1874046458]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -231.0
+offset_right = 231.0
+offset_bottom = 44.0
+grow_horizontal = 2
+text = "CONTROLES"
+label_settings = SubResource("LabelSettings_c0b73")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=383457082]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.5
+offset_top = -160.5
+offset_right = 272.5
+offset_bottom = 160.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "W-CAMINAR PARA ARRIBA
+A-CAMINAR PARA IZQUIERDA
+S-CAMINAR PARA ABAJO
+D-CAMINAR PARA LA DERECHA
+CLICK IZQUIERDO-DISPARAR
+ESCAPE-MANU DE PAUSA"
+label_settings = SubResource("LabelSettings_kmikm")
+
+[node name="Button" type="Button" parent="." unique_id=904320352]
+layout_mode = 0
+offset_right = 138.0
+offset_bottom = 62.0
+text = "VOLVER"
+script = ExtResource("1_slo7e")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

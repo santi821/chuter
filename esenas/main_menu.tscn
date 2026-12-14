@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b5o0qpcgitgx6" path="res://script/main_menu.gd" id="1_fi7xo"]
 [ext_resource type="Script" uid="uid://cji71hy6nh6u3" path="res://script/play.gd" id="2_fnc5n"]
 [ext_resource type="Script" uid="uid://hpacbnjb3sod" path="res://script/ajustes.gd" id="3_8r5ar"]
+[ext_resource type="Script" uid="uid://cqib3a0r4e6kl" path="res://script/COMOJUGAR.gd" id="4_8r5ar"]
 [ext_resource type="Script" uid="uid://ld10tcdb1pyo" path="res://script/quit.gd" id="4_fnc5n"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_lyo2f"]
@@ -63,6 +64,11 @@ layout_mode = 2
 text = "AJUSTES"
 script = ExtResource("3_8r5ar")
 
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=362797229]
+layout_mode = 2
+text = "CONTROLES"
+script = ExtResource("4_8r5ar")
+
 [node name="quit" type="Button" parent="VBoxContainer" unique_id=562726508]
 layout_mode = 2
 text = "SALIR"
@@ -70,4 +76,5 @@ script = ExtResource("4_fnc5n")
 
 [connection signal="pressed" from="VBoxContainer/PLAY" to="VBoxContainer/PLAY" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/ajustes" to="VBoxContainer/ajustes" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button" to="VBoxContainer/Button" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/quit" to="VBoxContainer/quit" method="_on_pressed"]

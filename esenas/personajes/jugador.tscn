@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://c6e58pfobcjvt" path="res://script/escopeta.gd" id="8_jpobe"]
 [ext_resource type="PackedScene" uid="uid://c3pg8pjgpakau" path="res://esenas/arma y enemigos/bala.tscn" id="9_slrw4"]
 [ext_resource type="Texture2D" uid="uid://b2tap7gyigq81" path="res://asset/CORAZON.PNG" id="11_nxvfy"]
+[ext_resource type="Script" uid="uid://wa80obdgoalt" path="res://script/menu_pausa.gd" id="12_nrqcx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1clw"]
 atlas = ExtResource("2_rxh4p")
@@ -798,3 +799,59 @@ position = Vector2(-72, -48)
 sprite_frames = SubResource("SpriteFrames_83xt4")
 animation = &"perdiendo medio corazon (quedando 2)"
 frame_progress = 0.29166448
+
+[node name="MenuPausa" type="Control" parent="CanvasLayer" unique_id=1172804447]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("12_nrqcx")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/MenuPausa" unique_id=2011924925]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -184.86731
+offset_top = -156.625
+offset_right = 184.86731
+offset_bottom = 156.625
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/MenuPausa" unique_id=1942912805]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.375
+offset_top = -238.625
+offset_right = 320.375
+offset_bottom = 238.625
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MenuPausa/CenterContainer" unique_id=334265913]
+layout_mode = 2
+
+[node name="BotonContinuar" type="Button" parent="CanvasLayer/MenuPausa/CenterContainer/VBoxContainer" unique_id=1261257281]
+layout_mode = 2
+text = "continuar"
+
+[node name="BotonReiniciar" type="Button" parent="CanvasLayer/MenuPausa/CenterContainer/VBoxContainer" unique_id=1307645718]
+layout_mode = 2
+text = "reiniciar"
+
+[node name="BotonMenu" type="Button" parent="CanvasLayer/MenuPausa/CenterContainer/VBoxContainer" unique_id=1463846517]
+layout_mode = 2
+text = "salir al menu"
+
+[node name="BotonSalir" type="Button" parent="CanvasLayer/MenuPausa/CenterContainer/VBoxContainer" unique_id=1065798529]
+layout_mode = 2
+text = "salir al escritorio"
