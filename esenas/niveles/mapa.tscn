@@ -58,8 +58,5 @@ tile_set = SubResource("TileSet_avc3g")
 [node name="enemigo" parent="." unique_id=200992169 instance=ExtResource("3_avc3g")]
 position = Vector2(488, 106)
 
-[node name="enemigo" parent="enemigo" unique_id=60458797 instance=ExtResource("3_avc3g")]
-position = Vector2(9, -79)
-
 [node name="jugador" parent="." unique_id=938556221 instance=ExtResource("2_07wwr")]
 position = Vector2(131, 111)
