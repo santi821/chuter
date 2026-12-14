@@ -127,7 +127,6 @@ func create_afterimage():
 	twin.tween_property(rastro, "modulate:r", 0.1, 0.5)
 	twin.tween_property(rastro, "modulate:g", 1.2, 0.3)
 	twin.tween_property(rastro, "modulate:b", 1.5, 1.1)
-	twin.tween_property(rastro, "modulate:i", 2.0, 1.0)
 	twin.chain().tween_callback(rastro.queue_free)
 func _on_timer_timeout():
 	create_afterimage()

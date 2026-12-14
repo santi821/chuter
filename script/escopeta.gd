@@ -20,6 +20,10 @@ func _process(delta):
 
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and puede_disparar:
 		disparar()
+	if jugador.ultima_direccion == "arriba":
+		sprite.z_index = -2
+	else:
+		sprite.z_index = 4
 
 func disparar():
 	audioplayero.play()
@@ -47,12 +51,11 @@ func create_afterimage():
 	rastro.flip_v = sprite.flip_v              # las armas suelen voltearse al apuntar a la izquierda
 	rastro.centered = sprite.centered
 	rastro.offset = sprite.offset
-	rastro.z_index = - 1
+	rastro.z_index = - 3
 	var twin = create_tween()
 	twin.set_parallel(true)
 	twin.tween_property(rastro, "modulate:a", 0.0, 0.5)
 	twin.tween_property(rastro, "modulate:r", 0.1, 0.5)
 	twin.tween_property(rastro, "modulate:g", 1.2, 0.3)
 	twin.tween_property(rastro, "modulate:b", 1.5, 1.1)
-	twin.tween_property(rastro, "modulate:i", 2.0, 1.0)
 	twin.chain().tween_callback(rastro.queue_free)
