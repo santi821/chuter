@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c3hohovga5jhc"]
+
+[ext_resource type="Script" uid="uid://2i4ng46gyb7n" path="res://esenas/arma y enemigos/enemigo_alsador.gd" id="1_eo26a"]
+[ext_resource type="PackedScene" uid="uid://df86qleqnwxhk" path="res://esenas/arma y enemigos/bala_enemiga.tscn" id="2_mfg5i"]
+[ext_resource type="Texture2D" uid="uid://b1pybl3tc7gjy" path="res://asset/hitle2r.png" id="3_eo26a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xg1kp"]
+size = Vector2(29, 57)
+
+[node name="enemigo-alsador" type="CharacterBody2D" unique_id=1832696806]
+script = ExtResource("1_eo26a")
+bala_escena = ExtResource("2_mfg5i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=405613203]
+position = Vector2(0.5, 3.5)
+shape = SubResource("RectangleShape2D_xg1kp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=676034956]
+texture = ExtResource("3_eo26a")
