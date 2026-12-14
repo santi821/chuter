@@ -1,17 +1,17 @@
 extends CharacterBody2D
 
-
-
-
-@export var bala_escena: PackedScene     # acá va bala_enemiga.tscn
+@export var bala_escena: PackedScene
 @export var vida = 30
-@export var distancia_vision = 300.0     # hasta dónde te detecta
-@export var cadencia = 1.5               # segundos entre disparos
+@export var velocidad = 60.0              # qué tan rápido camina
+@export var distancia_frenado = 100.0     # a cuántos px de vos se queda
+@export var distancia_vision = 300.0      # hasta dónde te detecta
+@export var cadencia = 1.5                # segundos entre disparos
 
 var jugador = null
-var tiempo_disparo = 0.0                 # cuánto falta para disparar
+var tiempo_disparo = 0.0
 
 func _ready():
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING   # para juegos vistos desde arriba
 	jugador = get_tree().get_first_node_in_group("jugador")
 	tiempo_disparo = cadencia
 
@@ -20,10 +20,17 @@ func _physics_process(delta):
 		return
 	tiempo_disparo -= delta
 	var distancia = global_position.distance_to(jugador.global_position)
+
+	# Camina solo si te ve y todavía está lejos
+	if distancia < distancia_vision and distancia > distancia_frenado:
+		velocity = global_position.direction_to(jugador.global_position) * velocidad
+	else:
+		velocity = Vector2.ZERO
+	move_and_slide()
+
 	if distancia < distancia_vision and tiempo_disparo <= 0:
 		disparar()
 
-# Crea la bala apuntando a la posición actual del jugador
 func disparar():
 	tiempo_disparo = cadencia
 	var bala = bala_escena.instantiate()
