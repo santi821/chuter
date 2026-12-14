@@ -71,18 +71,13 @@ position = Vector2(182, 107)
 
 [node name="enemigo-alsador" parent="." unique_id=1832696806 instance=ExtResource("4_iqkp4")]
 position = Vector2(703, -92)
+collision_layer = 4
 
 [node name="panel_debug" type="CanvasLayer" parent="." unique_id=766594492]
 script = ExtResource("5_21j7e")
-
-[node name="generador-de-enemigos" parent="." unique_id=2111591851 instance=ExtResource("6_drwl3")]
-position = Vector2(438, -114)
 
 [node name="generador-de-enemigos-mele" parent="." unique_id=323203036 instance=ExtResource("7_85xla")]
 position = Vector2(825, 254)
 
 [node name="generador-de-enemigos2" parent="." unique_id=834410160 instance=ExtResource("6_drwl3")]
 position = Vector2(438, 272)
-
-[node name="generador-de-enemigos-mele2" parent="." unique_id=197549254 instance=ExtResource("7_85xla")]
-position = Vector2(805, 6)
