@@ -10,7 +10,8 @@ const MENU_PRINCIPAL = "res://menu_principal.tscn"
 @onready var boton_reiniciar = find_child("BotonReiniciar", true, false)
 @onready var boton_menu = find_child("BotonMenu", true, false)
 @onready var boton_salir = find_child("BotonSalir", true, false)
-
+@onready var colorrecto = $"../ColorRect"
+@onready var jugador = $"../.."
 # Al empezar: oculta el menú y conecta cada botón con su función
 func _ready():
 	hide()
@@ -50,3 +51,7 @@ func ir_al_menu():
 # Cierra el juego
 func salir():
 	get_tree().quit()
+func vidabaja():
+	colorrecto.visible = true
+func vidaalta():
+	colorrecto.visible = false
