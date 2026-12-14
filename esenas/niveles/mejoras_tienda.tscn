@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://dvlpmnsxltqhc"]
+
+[ext_resource type="Script" uid="uid://50jnwbafag5u" path="res://script/mejoras.gd" id="1_mxtnl"]
+
+[node name="MejorasTienda" type="Control" unique_id=68728191]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_mxtnl")
+
+[node name="Panel" type="Panel" parent="." unique_id=1138354418]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 113.0
+offset_right = 981.0
+offset_bottom = 522.0
+
+[node name="obtenehl" type="Button" parent="Panel" unique_id=172293238]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 149.0
+offset_right = 250.0
+offset_bottom = 349.0
+
+[node name="NombreLabel" type="Label" parent="Panel/obtenehl" unique_id=553452153]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 200.0
+offset_bottom = 28.0
+text = "sandevistan"
+horizontal_alignment = 1
+autowrap_mode = 2
+uppercase = true
+
+[node name="RarezaLabel" type="Label" parent="Panel/obtenehl" unique_id=1153688803]
+layout_mode = 0
+offset_top = 130.0
+offset_right = 200.0
+offset_bottom = 153.0
+theme_override_font_sizes/font_size = 10
+text = "nigga"
+horizontal_alignment = 1
+
+[node name="DescripcionLabel" type="Label" parent="Panel/obtenehl" unique_id=1176085769]
+layout_mode = 0
+offset_top = 151.0
+offset_right = 200.0
+offset_bottom = 200.0
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="obtenehl2" type="Button" parent="Panel" unique_id=1098840928]
+layout_mode = 0
+offset_left = 327.0
+offset_top = 149.0
+offset_right = 527.0
+offset_bottom = 349.0
+
+[node name="NombreLabel" type="Label" parent="Panel/obtenehl2" unique_id=671584349]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 200.0
+offset_bottom = 28.0
+text = "sandevistan"
+horizontal_alignment = 1
+autowrap_mode = 2
+uppercase = true
+
+[node name="RarezaLabel" type="Label" parent="Panel/obtenehl2" unique_id=1780401662]
+layout_mode = 0
+offset_top = 130.0
+offset_right = 200.0
+offset_bottom = 153.0
+theme_override_font_sizes/font_size = 10
+text = "nigga"
+horizontal_alignment = 1
+
+[node name="DescripcionLabel" type="Label" parent="Panel/obtenehl2" unique_id=1705579179]
+layout_mode = 0
+offset_top = 151.0
+offset_right = 200.0
+offset_bottom = 200.0
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="obtenehl3" type="Button" parent="Panel" unique_id=1243461293]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 149.0
+offset_right = 800.0
+offset_bottom = 349.0
+
+[node name="NombreLabel" type="Label" parent="Panel/obtenehl3" unique_id=1060735276]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 200.0
+offset_bottom = 28.0
+text = "sandevistan"
+horizontal_alignment = 1
+autowrap_mode = 2
+uppercase = true
+
+[node name="RarezaLabel" type="Label" parent="Panel/obtenehl3" unique_id=1760491175]
+layout_mode = 0
+offset_top = 130.0
+offset_right = 200.0
+offset_bottom = 153.0
+theme_override_font_sizes/font_size = 10
+text = "nigga"
+horizontal_alignment = 1
+
+[node name="DescripcionLabel" type="Label" parent="Panel/obtenehl3" unique_id=1070246820]
+layout_mode = 0
+offset_top = 151.0
+offset_right = 200.0
+offset_bottom = 200.0
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Label" type="Label" parent="Panel" unique_id=126590544]
+layout_mode = 0
+offset_right = 830.0
+offset_bottom = 137.0
+theme_override_font_sizes/font_size = 90
+text = "TIENDA"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=20208334]
+layout_mode = 0

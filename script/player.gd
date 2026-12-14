@@ -23,6 +23,7 @@ var tiempo_espera = 0.0              # cuánto falta para poder usarlo otra vez
 const ugh = preload("res://audio/nigaga.mp3")
 @onready var audioplayer =$AudioStreamPlayer2D
 @onready var escopeta = $escopeta
+@onready var menupausa = $CanvasLayer/MenuPausa
 func _ready():
 	Tempo.timeout.connect(_on_timer_timeout)
 	vida = vida_maxima
@@ -97,9 +98,14 @@ func recibir_dano(cantidad):
 	actualizar_label()
 	if vida <= 0:
 		morir()
+		menupausa.vidaalta()
+	if vida <= 35 and vida > 0: 
+		menupausa.vidabaja()
 
 func actualizar_label():
 	label.text = "Vida: " + str(max(vida, 0))
+	if vida > 35:
+		menupausa.vidaalta()
 
 func morir():
 	menu_muerte.show()
