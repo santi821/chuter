@@ -50,11 +50,12 @@ func _physics_process(delta):
 		Engine.time_scale = 0.2
 		tiemposlow = true
 		velocity /= Engine.time_scale
+		velocity * Engine.time_scale
 		Tempo.start()
 	elif Input.is_action_just_pressed("sandevistan") and tiemposlow:
 		Engine.time_scale = 1.0
 		tiemposlow = false
-		velocity * 1
+		
 		Tempo.stop()
 	if tiempo_dash > 0:
 		# Durante el dash se ignoran las teclas
