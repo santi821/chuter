@@ -17,11 +17,12 @@ var tiempo_espera = 0.0              # cuánto falta para poder usarlo otra vez
 @onready var menu_muerte = $CanvasLayer/MenuMuerte
 @onready var boton_reintentar = $CanvasLayer/MenuMuerte/VBoxContainer/BotonReintentar
 @onready var boton_salir = $CanvasLayer/MenuMuerte/VBoxContainer/BotonSalir
-@onready var tiemposlow = false
+@export var tiemposlow = false
 @onready var Tempo = $Timer
 @onready var efectosandevistanimagen = $"../Contenevistan"
 const ugh = preload("res://audio/nigaga.mp3")
 @onready var audioplayer =$AudioStreamPlayer2D
+@onready var escopeta = $escopeta
 func _ready():
 	Tempo.timeout.connect(_on_timer_timeout)
 	vida = vida_maxima
@@ -130,3 +131,4 @@ func create_afterimage():
 	twin.chain().tween_callback(rastro.queue_free)
 func _on_timer_timeout():
 	create_afterimage()
+	escopeta.create_afterimage()
