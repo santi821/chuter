@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://c2rtwmdn1rx3o" path="res://esenas/personajes/jugador.tscn" id="2_07wwr"]
 [ext_resource type="PackedScene" uid="uid://dbtyhowtfdmqw" path="res://esenas/arma y enemigos/enemigo_escopeta.tscn" id="4_iqkp4"]
 [ext_resource type="Script" uid="uid://lap5rp3uctx2" path="res://script/panel_debug.gd" id="5_21j7e"]
+[ext_resource type="PackedScene" uid="uid://b7aakdcu02et3" path="res://esenas/arma y enemigos/generador_de_enemigos_mele.tscn" id="5_85xla"]
+[ext_resource type="PackedScene" uid="uid://hi8o00tdsrq5" path="res://esenas/arma y enemigos/enemigo2.0.tscn" id="6_gmxfv"]
+[ext_resource type="PackedScene" uid="uid://c3hohovga5jhc" path="res://esenas/arma y enemigos/enemigo_alsador.tscn" id="7_66dup"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_07wwr"]
 texture = ExtResource("1_shl3t")
@@ -66,5 +69,7 @@ position = Vector2(182, 107)
 [node name="panel_debug" type="CanvasLayer" parent="." unique_id=766594492]
 script = ExtResource("5_21j7e")
 
-[node name="enemigo-escopeta" parent="." unique_id=1755663446 instance=ExtResource("4_iqkp4")]
-position = Vector2(725, 109)
+[node name="genedador-de-enemigos" parent="." unique_id=323203036 instance=ExtResource("5_85xla")]
+position = Vector2(772, 64)
+enemigos = Array[PackedScene]([ExtResource("6_gmxfv"), ExtResource("7_66dup"), ExtResource("4_iqkp4")])
+enemigos_por_oleada = 3
