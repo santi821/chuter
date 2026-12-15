@@ -38,6 +38,9 @@ func _physics_process(delta):
 func recibir_dano(cantidad):
 	AudioPlayeroDeEnemigo.stream = aw
 	AudioPlayeroDeEnemigo.play()
+	if vida <= 0:
+		return                   # ya estaba muerto, no suma dos veces
 	vida -= cantidad
 	if vida <= 0:
+		jugador.sumar_moneda()
 		queue_free()

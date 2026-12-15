@@ -39,6 +39,9 @@ func disparar():
 	get_tree().current_scene.add_child(bala)
 
 func recibir_dano(cantidad):
+	if vida <= 0:
+		return                   # ya estaba muerto, no suma dos veces
 	vida -= cantidad
 	if vida <= 0:
+		jugador.sumar_moneda()
 		queue_free()

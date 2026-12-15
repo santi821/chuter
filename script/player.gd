@@ -1,5 +1,6 @@
 extends CharacterBody2D
-
+@export var monedas = 0
+@onready var label_monedas = $CanvasLayer/LabelMonedas
 @export var speed = 150.0
 @export var vida_maxima = 100
 @export var velocidad_dash = 600.0   # qué tan rápido es el dash
@@ -25,6 +26,7 @@ const ugh = preload("res://audio/nigaga.mp3")
 @onready var escopeta = $escopeta
 @onready var menupausa = $CanvasLayer/MenuPausa
 func _ready():
+	actualizar_monedas()
 	Tempo.timeout.connect(_on_timer_timeout)
 	vida = vida_maxima
 	actualizar_label()
@@ -108,6 +110,8 @@ func actualizar_label():
 		menupausa.vidaalta()
 
 func morir():
+	label.hide()             # oculta la vida
+	label_monedas.hide()     # oculta las monedas
 	menu_muerte.show()
 	get_tree().paused = true
 
@@ -137,3 +141,9 @@ func create_afterimage():
 func _on_timer_timeout():
 	create_afterimage()
 	escopeta.create_afterimage()
+func sumar_moneda():
+	monedas += 1
+	actualizar_monedas()
+
+func actualizar_monedas():
+	label_monedas.text = "Monedas: " + str(monedas)
