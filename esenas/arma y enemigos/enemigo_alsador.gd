@@ -6,7 +6,9 @@ extends CharacterBody2D
 @export var distancia_frenado = 100.0     # a cuántos px de vos se queda
 @export var distancia_vision = 300.0      # hasta dónde te detecta
 @export var cadencia = 1.5                # segundos entre disparos
-
+@onready var sprai = $Sprite2D
+const vidamediahitler = "res://asset/vida_neutra_hitler.png"
+const vidabajahitler = "res://asset/vida_baja.png"
 var jugador = null
 var tiempo_disparo = 0.0
 
@@ -44,6 +46,10 @@ func recibir_dano(cantidad):
 	var twin2 = create_tween()
 	modulate = Color.DARK_RED
 	twin2.tween_property(self, "modulate", Color.WHITE, 0.05)
+	if vida <= 20 and vida > 10:
+		sprai.texture = vidamediahitler
+	elif vida <= 10:
+		sprai.texture = vidabajahitler
 	if vida <= 0:
 		return                   # ya estaba muerto, no suma dos veces
 	vida -= cantidad
