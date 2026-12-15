@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bp70tdu3onhla"]
 
-[ext_resource type="Script" uid="uid://jqptdmnbfkq2" path="res://character_body_2d.gd" id="1_kn2n8"]
+[ext_resource type="Script" uid="uid://jqptdmnbfkq2" path="res://enemigoscript.gd" id="1_kn2n8"]
 [ext_resource type="Texture2D" uid="uid://glm7lnpa00op" path="res://asset/pixelated-blue-sea-slug-crawling-on-transparent-background-in-game-style-underwater-creature-png.png" id="2_kjnr5"]
 [ext_resource type="Script" uid="uid://bjnw60c20k3bl" path="res://esenas/arma y enemigos/area_2d.gd" id="3_kjnr5"]
 

@@ -121,6 +121,9 @@ func animar(direction):
 			sprite.play("correr para arriba")
 
 func recibir_dano(cantidad):
+	var twin2 = create_tween()
+	modulate = Color.DARK_RED
+	twin2.tween_property(self, "modulate", Color.WHITE, 0.1)
 	if vida <= 0:
 		return
 	vida -= cantidad
