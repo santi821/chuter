@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://3wqtwauamanv" path="res://asset/spritetilemap.png" id="1_shl3t"]
 [ext_resource type="PackedScene" uid="uid://c2rtwmdn1rx3o" path="res://esenas/personajes/jugador.tscn" id="2_07wwr"]
 [ext_resource type="Script" uid="uid://lap5rp3uctx2" path="res://script/panel_debug.gd" id="5_21j7e"]
-[ext_resource type="PackedScene" uid="uid://cwtpdpr3ycl0v" path="res://esenas/generador_de_enemigos.tscn" id="6_drwl3"]
 [ext_resource type="PackedScene" uid="uid://b7aakdcu02et3" path="res://esenas/arma y enemigos/generador_de_enemigos_mele.tscn" id="7_85xla"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_07wwr"]
@@ -49,7 +48,7 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_07wwr")
 
-[node name="mapa" type="Node2D" unique_id=1543015208]
+[node name="nivel1" type="Node2D" unique_id=1543015208]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1807028239]
 light_mask = 3
@@ -69,6 +68,3 @@ script = ExtResource("5_21j7e")
 
 [node name="generador-de-enemigos-mele" parent="." unique_id=323203036 instance=ExtResource("7_85xla")]
 position = Vector2(825, 254)
-
-[node name="generador-de-enemigos2" parent="." unique_id=834410160 instance=ExtResource("6_drwl3")]
-position = Vector2(438, 272)

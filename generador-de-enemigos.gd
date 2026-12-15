@@ -27,8 +27,9 @@ func iniciar_oleadas():
 			avisar("Oleada superada, preparate...")
 			await esperar(espera_entre_oleadas)
 
-	avisar("¡Ganaste!")
-
+		avisar("¡Nivel completado!")
+	await esperar(3.0)
+	get_tree().change_scene_to_file("res://esenas/niveles/tienda.tscn")
 func generar():
 	var copia = escena.instantiate()
 	get_tree().current_scene.add_child(copia)

@@ -14,6 +14,7 @@ func _ready():
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING   # para juegos vistos desde arriba
 	jugador = get_tree().get_first_node_in_group("jugador")
 	tiempo_disparo = cadencia
+	vida *= Datos.calcular_multiplicador()
 
 func _physics_process(delta):
 	if jugador == null:
@@ -36,6 +37,7 @@ func disparar():
 	var bala = bala_escena.instantiate()
 	bala.global_position = global_position
 	bala.direccion = global_position.direction_to(jugador.global_position)
+	bala.dano *= Datos.calcular_multiplicador()
 	get_tree().current_scene.add_child(bala)
 
 func recibir_dano(cantidad):

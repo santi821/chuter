@@ -1,10 +1,17 @@
 [gd_scene format=3 uid="uid://b7aakdcu02et3"]
 
 [ext_resource type="Script" uid="uid://cmimplkob54mi" path="res://marker_2d.gd" id="1_kssaq"]
+[ext_resource type="Script" uid="uid://bx56ctd8kdl88" path="res://script/generador_de_enemigos_mele.gd" id="1_tl0ow"]
 [ext_resource type="PackedScene" uid="uid://hi8o00tdsrq5" path="res://esenas/arma y enemigos/enemigo2.0.tscn" id="2_cgaj5"]
+[ext_resource type="PackedScene" uid="uid://c3hohovga5jhc" path="res://esenas/arma y enemigos/enemigo_alsador.tscn" id="3_5f0mc"]
 
 [node name="generador-de-enemigos-mele" type="Node2D" unique_id=323203036]
+script = ExtResource("1_tl0ow")
+enemigos = Array[PackedScene]([ExtResource("2_cgaj5"), ExtResource("3_5f0mc")])
+cantidad_oleadas = 1
+enemigos_por_oleada = 2
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1854521230]
 script = ExtResource("1_kssaq")
-escena = ExtResource("2_cgaj5")
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=2039001057]
