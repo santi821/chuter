@@ -359,6 +359,9 @@ animations = [{
 
 [sub_resource type="LabelSettings" id="LabelSettings_slrw4"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_nrqcx"]
+font_size = 24
+
 [node name="jugador" type="CharacterBody2D" unique_id=938556221 groups=["jugador", "mostrar_oleada"]]
 collision_layer = 2
 script = ExtResource("1_kr5fo")
@@ -502,6 +505,22 @@ text = "salir al menu"
 [node name="BotonSalir" type="Button" parent="CanvasLayer/MenuPausa/CenterContainer/VBoxContainer" unique_id=1065798529]
 layout_mode = 2
 text = "salir al escritorio"
+
+[node name="Label" type="Label" parent="CanvasLayer/MenuPausa" unique_id=1618094009]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -144.5
+offset_right = 20.0
+offset_bottom = -121.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "MENU DE PAUSA"
+label_settings = SubResource("LabelSettings_nrqcx")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=218491605]
 visible = false
