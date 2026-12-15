@@ -5,6 +5,7 @@ extends Area2D
 @export var velocidad = 250.0    # lenta para poder esquivarla
 @export var dano = 10
 @export var tiempo_vida = 3.0    # segundos hasta que desaparece
+@onready var balasprite = $Sprite2Der
 
 var direccion = Vector2.ZERO     # se fija al disparar y no cambia más
 
@@ -14,6 +15,7 @@ func _ready():
 
 # Avanza siempre en la misma dirección
 func _physics_process(delta):
+	balasprite.rotation += deg_to_rad(90) * delta
 	position += direccion * velocidad * delta
 
 func al_chocar(body):

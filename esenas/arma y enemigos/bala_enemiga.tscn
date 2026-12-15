@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://df86qleqnwxhk"]
 
-[ext_resource type="Texture2D" uid="uid://db54xyom2hq1q" path="res://icon.svg" id="1_jopns"]
 [ext_resource type="Script" uid="uid://c1gker1pg7qvk" path="res://script/bala_enemiga.gd" id="1_w6f76"]
+[ext_resource type="Texture2D" uid="uid://cq366cb3u54fa" path="res://asset/images.png" id="2_w6f76"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w6f76"]
 size = Vector2(12, 12)
@@ -14,7 +14,7 @@ script = ExtResource("1_w6f76")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1764274092]
 shape = SubResource("RectangleShape2D_w6f76")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1434718518]
-modulate = Color(0, 0, 0, 1)
-scale = Vector2(0.10058594, 0.10058594)
-texture = ExtResource("1_jopns")
+[node name="Sprite2Der" type="Sprite2D" parent="." unique_id=1434718518]
+position = Vector2(3.5762787e-07, 3.5762787e-07)
+scale = Vector2(0.031319913, 0.031319913)
+texture = ExtResource("2_w6f76")
