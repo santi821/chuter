@@ -15,7 +15,7 @@ func _ready():
 
 # Avanza siempre en la misma dirección
 func _physics_process(delta):
-	balasprite.rotation += deg_to_rad(90) * delta
+	balasprite.rotation += deg_to_rad(90	) * delta
 	position += direccion * velocidad * delta
 
 func al_chocar(body):
