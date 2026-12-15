@@ -41,6 +41,10 @@ func disparar():
 	get_tree().current_scene.add_child(bala)
 
 func recibir_dano(cantidad):
+	var twin2 = create_tween()
+	modulate = Color.DARK_RED
+	twin2.tween_property(self, "modulate:r", 0.0, 0.1 + cantidad /30)
+	twin2.tween_property(self, "modulate", Color.WHITE, 0.1)
 	if vida <= 0:
 		return                   # ya estaba muerto, no suma dos veces
 	vida -= cantidad
