@@ -13,6 +13,8 @@ collision_layer = 4
 script = ExtResource("1_36gh0")
 velocidad = 100.0
 distancia_vision = 300.0
+dano_ataque = 5
+distancia_ataque = 25.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=283132889]
 scale = Vector2(0.28125, 0.28125)

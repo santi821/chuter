@@ -1,4 +1,7 @@
 extends CharacterBody2D
+
+
+@onready var label_oleada = $CanvasLayer/LabelOleada
 @export var monedas = 0
 @onready var label_monedas = $CanvasLayer/LabelMonedas
 @export var speed = 150.0
@@ -114,6 +117,7 @@ func morir():
 	label_monedas.hide()     # oculta las monedas
 	menu_muerte.show()
 	get_tree().paused = true
+	$CanvasLayer/LabelOleada.hide()
 
 func reintentar():
 	get_tree().paused = false
@@ -147,3 +151,5 @@ func sumar_moneda():
 
 func actualizar_monedas():
 	label_monedas.text = "Monedas: " + str(monedas)
+func mostrar_oleada(texto):
+	label_oleada.text = texto

@@ -2,9 +2,9 @@ extends Marker2D
 
 @export var escena: PackedScene
 @export var cantidad_oleadas = 5           # cuántas oleadas hay
-@export var enemigos_por_oleada = 5        # enemigos en cada oleada
+@export var enemigos_por_oleada = 5       # enemigos en cada oleada
 @export var espera_entre_enemigos = 3    # segundos entre uno y otro
-@export var espera_entre_oleadas = 10.0000000001    # descanso después de matar a todos
+@export var espera_entre_oleadas = 15.0000000001    # descanso después de matar a todos
 
 var vivos = []   # enemigos de la oleada actual
 
@@ -15,7 +15,7 @@ func iniciar_oleadas():
 	await esperar(2.0)
 
 	for oleada in range(cantidad_oleadas):
-		print("Oleada ", oleada + 1)
+		avisar("Oleada " + str(oleada + 1) + " / " + str(cantidad_oleadas))
 
 		for i in range(enemigos_por_oleada):
 			generar()
@@ -24,9 +24,10 @@ func iniciar_oleadas():
 		await esperar_que_mueran()
 
 		if oleada < cantidad_oleadas - 1:
+			avisar("Oleada superada, preparate...")
 			await esperar(espera_entre_oleadas)
 
-	print("Ganaste, terminaron las oleadas")
+	avisar("¡Ganaste!")
 
 func generar():
 	var copia = escena.instantiate()
@@ -43,3 +44,5 @@ func esperar_que_mueran():
 
 func esperar(segundos):
 	await get_tree().create_timer(segundos, false).timeout
+func avisar(texto):
+	get_tree().call_group("jugador", "mostrar_oleada", texto)

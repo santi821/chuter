@@ -25,6 +25,10 @@ panel_debug="*uid://lap5rp3uctx2"
 
 window/size/mode=4
 
+[global_group]
+
+mostrar_oleada=""
+
 [input]
 
 derecha={
