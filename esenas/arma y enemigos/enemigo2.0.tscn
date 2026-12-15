@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hi8o00tdsrq5"]
 
-[ext_resource type="Script" uid="uid://jqptdmnbfkq2" path="res://character_body_2d.gd" id="1_36gh0"]
+[ext_resource type="Script" uid="uid://jqptdmnbfkq2" path="res://enemigoscript.gd" id="1_36gh0"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o785c"]
 load_path = "res://.godot/imported/pixelated-blue-sea-slug-crawling-on-transparent-background-in-game-style-underwater-creature-png.png-a2d41edf4e90f0c640fc9d6bbf6534cd.ctex"

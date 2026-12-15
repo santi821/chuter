@@ -40,7 +40,7 @@ func _physics_process(delta):
 func recibir_dano(cantidad):
 	var twin2 = create_tween()
 	modulate = Color.DARK_RED
-	twin2.tween_property(self, "modulate", Color.WHITE, 0.1)
+	twin2.tween_property(self, "modulate", Color.WHITE, 0.05)
 	AudioPlayeroDeEnemigo.stream = aw
 	AudioPlayeroDeEnemigo.play()
 	if vida <= 0:
