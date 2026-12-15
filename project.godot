@@ -20,10 +20,15 @@ config/icon="res://icon.svg"
 [autoload]
 
 panel_debug="*uid://lap5rp3uctx2"
+Datos="*uid://bveh140rmjiww"
 
 [display]
 
 window/size/mode=4
+
+[global_group]
+
+mostrar_oleada=""
 
 [input]
 

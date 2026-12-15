@@ -14,6 +14,8 @@ var tiempo_ataque = 0.0
 func _ready():
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	jugador = get_tree().get_first_node_in_group("jugador")
+	vida *= Datos.calcular_multiplicador()
+	dano_ataque *= Datos.calcular_multiplicador()
 	
 
 func _physics_process(delta):

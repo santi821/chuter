@@ -6,5 +6,6 @@
 [node name="generador-de-enemigos" type="Marker2D" unique_id=2111591851]
 script = ExtResource("1_8smgp")
 escena = ExtResource("2_u80wk")
+cantidad_oleadas = 1
 
 [node name="Node" type="Node" parent="." unique_id=968823928]

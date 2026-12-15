@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cverigshibqd2" path="res://asset/shotgun1-Sheet.png" id="8_6ctjm"]
 [ext_resource type="Script" uid="uid://c6e58pfobcjvt" path="res://script/escopeta.gd" id="8_jpobe"]
 [ext_resource type="PackedScene" uid="uid://c3pg8pjgpakau" path="res://esenas/arma y enemigos/bala.tscn" id="9_slrw4"]
+[ext_resource type="Script" uid="uid://bveh140rmjiww" path="res://script/datos.gd" id="12_l1clw"]
 [ext_resource type="Script" uid="uid://wa80obdgoalt" path="res://script/menu_pausa.gd" id="12_nrqcx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4fyi3"]
@@ -358,7 +359,7 @@ animations = [{
 
 [sub_resource type="LabelSettings" id="LabelSettings_slrw4"]
 
-[node name="jugador" type="CharacterBody2D" unique_id=938556221 groups=["jugador"]]
+[node name="jugador" type="CharacterBody2D" unique_id=938556221 groups=["jugador", "mostrar_oleada"]]
 collision_layer = 2
 script = ExtResource("1_kr5fo")
 vida_maxima = 110
@@ -374,7 +375,7 @@ position = Vector2(-1, -2)
 shape = SubResource("CapsuleShape2D_rxh4p")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=922807995]
-zoom = Vector2(5.5, 5.5)
+zoom = Vector2(4, 4)
 
 [node name="escopeta" type="Node2D" parent="." unique_id=1705201619]
 script = ExtResource("8_jpobe")
@@ -517,7 +518,19 @@ offset_top = 27.0
 offset_right = 40.0
 offset_bottom = 50.0
 
+[node name="LabelOleada" type="Label" parent="CanvasLayer" unique_id=2061400087]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=342870544]
 
 [node name="Timer" type="Timer" parent="." unique_id=963172614]
 wait_time = 0.05
+
+[node name="datos" type="Node" parent="." unique_id=1183939858]
+script = ExtResource("12_l1clw")

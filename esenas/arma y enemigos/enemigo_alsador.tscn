@@ -10,6 +10,7 @@ size = Vector2(29, 57)
 [node name="enemigo-alsador" type="CharacterBody2D" unique_id=1832696806]
 script = ExtResource("1_eo26a")
 bala_escena = ExtResource("2_mfg5i")
+vida = 25
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=405613203]
 position = Vector2(0.5, 3.5)

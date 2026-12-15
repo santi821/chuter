@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bssmfi3lg22am"]
+
+[ext_resource type="PackedScene" uid="uid://d3rpcrrrnlsaa" path="res://esenas/niveles/mapa.tscn" id="1_fu6ka"]
+
+[node name="nivel2" type="Node2D" unique_id=286318565]
+
+[node name="nivel1" parent="." unique_id=1543015208 instance=ExtResource("1_fu6ka")]

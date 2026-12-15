@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var bala_escena: PackedScene
+@export var apertura = 30.0   # ancho de la dispersión en grados
 
 var puede_disparar = true
 
@@ -9,6 +10,7 @@ var puede_disparar = true
 const disparo = preload("res://audio/nigados.mp3")
 @onready var audioplayero = $AudioStreamPlayer2D
 @onready var jugador = get_parent()
+
 func _ready():
 	audioplayero.stream = disparo
 	sprite.play("quieto")
@@ -30,28 +32,33 @@ func disparar():
 	puede_disparar = false
 	sprite.play("disparando")
 
-	var bala = bala_escena.instantiate()
-	bala.global_position = punta.global_position
-	bala.rotation = rotation
-	get_tree().current_scene.add_child(bala)
+	var cantidad = Datos.calcular_perdigones()
+	for i in range(cantidad):
+		var bala = bala_escena.instantiate()
+		bala.global_position = punta.global_position
+		var desvio = 0.0
+		if cantidad > 1:
+			desvio = deg_to_rad(randf_range(-apertura / 2, apertura / 2))
+		bala.rotation = rotation + desvio
+		bala.velocidad *= randf_range(0.9, 1.1)   # no salen todas igual de rápido
+		get_tree().current_scene.add_child(bala)
 
 func volver_a_quieto():
 	sprite.play("quieto")
 	puede_disparar = true
+
 func create_afterimage():
 	var rastro = Sprite2D.new()
-	rastro.texture = sprite.sprite_frames.get_frame_texture(
-		sprite.animation, sprite.frame
-		)
-	jugador.efectosandevistanimagen.add_child(rastro)	
+	rastro.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	jugador.efectosandevistanimagen.add_child(rastro)
 	rastro.global_position = sprite.global_position
 	rastro.global_rotation = sprite.global_rotation
 	rastro.global_scale = sprite.global_scale
 	rastro.flip_h = sprite.flip_h
-	rastro.flip_v = sprite.flip_v              # las armas suelen voltearse al apuntar a la izquierda
+	rastro.flip_v = sprite.flip_v
 	rastro.centered = sprite.centered
 	rastro.offset = sprite.offset
-	rastro.z_index = - 3
+	rastro.z_index = -3
 	var twin = create_tween()
 	twin.set_parallel(true)
 	twin.tween_property(rastro, "modulate:a", 0.0, 0.5)
