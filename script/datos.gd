@@ -3,7 +3,7 @@ extends Node
 var niveles_superados = 0
 
 func calcular_multiplicador():
-	return int(pow(2, niveles_superados))   # 2 elevado a los niveles superados
+	return int(pow(1.5, niveles_superados))   # 2 elevado a los niveles superados
 # Cambiá estas rutas por las de tus niveles, en orden
 const NIVELES = [
 	"res://esenas/niveles/mapa.tscn",
