@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://3wqtwauamanv" path="res://asset/spritetilemap.png" id="1_shl3t"]
 [ext_resource type="PackedScene" uid="uid://c2rtwmdn1rx3o" path="res://esenas/personajes/jugador.tscn" id="2_07wwr"]
+[ext_resource type="PackedScene" uid="uid://dbtyhowtfdmqw" path="res://esenas/arma y enemigos/enemigo_escopeta.tscn" id="4_iqkp4"]
 [ext_resource type="Script" uid="uid://lap5rp3uctx2" path="res://script/panel_debug.gd" id="5_21j7e"]
-[ext_resource type="PackedScene" uid="uid://b7aakdcu02et3" path="res://esenas/arma y enemigos/generador_de_enemigos_mele.tscn" id="7_85xla"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_07wwr"]
 texture = ExtResource("1_shl3t")
@@ -66,5 +66,5 @@ position = Vector2(182, 107)
 [node name="panel_debug" type="CanvasLayer" parent="." unique_id=766594492]
 script = ExtResource("5_21j7e")
 
-[node name="generador-de-enemigos-mele" parent="." unique_id=323203036 instance=ExtResource("7_85xla")]
-position = Vector2(825, 254)
+[node name="enemigo-escopeta" parent="." unique_id=1755663446 instance=ExtResource("4_iqkp4")]
+position = Vector2(725, 109)
