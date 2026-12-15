@@ -7,8 +7,8 @@ extends CharacterBody2D
 @export var distancia_vision = 300.0      # hasta dónde te detecta
 @export var cadencia = 1.5                # segundos entre disparos
 @onready var sprai = $Sprite2D
-const vidamediahitler = "res://asset/vida_neutra_hitler.png"
-const vidabajahitler = "res://asset/vida_baja.png"
+const vidamediahitler = preload("res://asset/vida_neutra_hitler.png")
+const vidabajahitler = preload("res://asset/vida_baja.png")
 var jugador = null
 var tiempo_disparo = 0.0
 
