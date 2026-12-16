@@ -36,6 +36,7 @@ func _ready():
 	vida_maxima = Datos.calcular_vida_maxima()
 	espera_dash = Datos.calcular_espera_dash()
 	velocidad_base = speed
+	add_to_group("bala_enemiga")   # para que el parry la reconozca
 
 	vida = vida_maxima
 	actualizar_label()
@@ -52,7 +53,7 @@ func _exit_tree():
 func _unhandled_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		empezar_dash()
-
+	
 func empezar_dash():
 	if tiempo_espera > 0:
 		return
@@ -61,17 +62,18 @@ func empezar_dash():
 	tiempo_espera = espera_dash
 
 func _physics_process(delta):
+	
 	tiempo_espera -= delta
 	controlar_sandevistan(delta / Engine.time_scale)   # segundos reales
 	var direction = Input.get_vector("izquierda", "derecha", "arriba", "abajo")
-
+	
 	if tiempo_dash > 0:
 		tiempo_dash -= delta
 		direction = direccion_dash
 		velocity = direccion_dash * velocidad_dash
 	else:
 		velocity = direction * speed
-
+	
 	move_and_slide()
 	animar(direction)
 
@@ -183,3 +185,5 @@ func actualizar_monedas():
 
 func mostrar_oleada(texto):
 	label_oleada.text = texto
+# Elimina las balas enemigas que estén dentro de la zona
+# Elimina las balas enemigas que estén dentro de la zona
