@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var moneda_escena: PackedScene   # acá va moneda.tscn
-@export var monedas_que_da = 1           # cuánto vale la moneda que suelta
+@export var monedas_que_da = 3           # cuánto vale la moneda que suelta
 @export var balas_por_disparo = 3     # cuántas balas tira cada vez
 @export var apertura = 70         # ancho del abanico en grados
 @export var bala_escena: PackedScene

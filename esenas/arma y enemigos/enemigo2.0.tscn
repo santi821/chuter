@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://enemigo-melee.gd" id="1_36gh0"]
 [ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/moneda.tscn" id="2_pgvqh"]
-[ext_resource type="PackedScene" uid="uid://6qkgk74oictd" path="res://esenas/particulas/sangre.tscn" id="3_36gh0"]
+[ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="3_36gh0"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o785c"]
 load_path = "res://.godot/imported/pixelated-blue-sea-slug-crawling-on-transparent-background-in-game-style-underwater-creature-png.png-a2d41edf4e90f0c640fc9d6bbf6534cd.ctex"
@@ -29,4 +29,4 @@ shape = SubResource("RectangleShape2D_36gh0")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=520769205]
 
-[node name="Sangre" parent="." unique_id=1431656715 instance=ExtResource("3_36gh0")]
+[node name="SangreParti" parent="." unique_id=1475271455 instance=ExtResource("3_36gh0")]
