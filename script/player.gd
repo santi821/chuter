@@ -220,8 +220,8 @@ func dash_image():
 	twin.set_parallel(true)
 	twin.tween_property(rastro, "modulate:a", 0.0, 0.5)
 	twin.chain().tween_callback(rastro.queue_free)
+	dashtime.stop()
 func ondashtimeout():
 	dash_image()
-	dashtime.stop()
 # Elimina las balas enemigas que estén dentro de la zona
 # Elimina las balas enemigas que estén dentro de la zona
