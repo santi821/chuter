@@ -10,6 +10,7 @@ radius = 14.0
 height = 56.0
 
 [node name="enemigo-escopeta" type="CharacterBody2D" unique_id=1755663446]
+scale = Vector2(0.9, 0.9)
 script = ExtResource("1_xncrb")
 moneda_escena = ExtResource("2_m7fq6")
 bala_escena = ExtResource("2_6y3ur")

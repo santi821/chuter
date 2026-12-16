@@ -30,7 +30,6 @@ const ugh = preload("res://audio/nigaga.mp3")
 @onready var audioplayer = $AudioStreamPlayer2D
 @onready var escopeta = $escopeta
 @onready var menupausa = $CanvasLayer/MenuPausa
-
 func _ready():
 	# Aplica las mejoras compradas
 	vida_maxima = Datos.calcular_vida_maxima()

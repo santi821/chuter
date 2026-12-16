@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cxq4jw7i1njp3"]
+
+[ext_resource type="Script" uid="uid://2i4ng46gyb7n" path="res://esenas/arma y enemigos/enemigo_alsador.gd" id="1_sidtm"]
+[ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/moneda.tscn" id="2_s1hjq"]
+[ext_resource type="PackedScene" uid="uid://df86qleqnwxhk" path="res://esenas/arma y enemigos/bala_enemiga.tscn" id="3_qt4ee"]
+[ext_resource type="Texture2D" uid="uid://b38cm7f7mq47s" path="res://asset/cyberpunk_2077_adam_smasher_png_by_fdr1027_di012za-414w-2x.png" id="4_sidtm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xg1kp"]
+size = Vector2(29, 57)
+
+[node name="Enemigo-Adam-Smasher" type="CharacterBody2D" unique_id=1832696806]
+scale = Vector2(0.9, 0.9)
+collision_layer = 8
+script = ExtResource("1_sidtm")
+moneda_escena = ExtResource("2_s1hjq")
+bala_escena = ExtResource("3_qt4ee")
+vida = 200
+velocidad = 200.0
+distancia_frenado = 25.0
+cadencia = 0.3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=405613203]
+position = Vector2(0.5, 3.5)
+shape = SubResource("RectangleShape2D_xg1kp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=676034956]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("4_sidtm")

@@ -548,7 +548,8 @@ grow_horizontal = 2
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=342870544]
 
-[node name="Timer" type="Timer" parent="." unique_id=963172614]
+[node name="Timer" type="Timer" parent="." unique_id=963172614 groups=["tempo"]]
+unique_name_in_owner = true
 wait_time = 0.05
 
 [node name="datos" type="Node" parent="." unique_id=1183939858]
