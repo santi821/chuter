@@ -2,14 +2,21 @@ extends Node2D
 
 @export var enemigos: Array[PackedScene]   # cargá acá los 2 enemigos
 @export var cantidad_oleadas = 5
-@export var enemigos_por_oleada = 10       # en total: 5 de cada tipo
+@export var enemigos_por_oleada = 10
 @export var espera_entre_enemigos = 0.5
 @export var espera_entre_oleadas = 40.0
 
 var vivos = []   # enemigos de la oleada actual
 
 func _ready() -> void:
-	enemigos_por_oleada += Datos.niveles_superados   # +1 enemigo por cada nivel superado
+	# Revisa que esté todo cargado antes de empezar
+	if enemigos.is_empty():
+		push_error("Falta cargar los enemigos en el Inspector")
+		return
+	if get_child_count() == 0:
+		push_error("Falta agregar Marker2D como hijos del generador")
+		return
+	enemigos_por_oleada += Datos.niveles_superados   # +1 enemigo por nivel
 	iniciar_oleadas()
 
 func iniciar_oleadas():
@@ -28,6 +35,9 @@ func iniciar_oleadas():
 			avisar("Oleada superada, preparate...")
 			await esperar(espera_entre_oleadas)
 
+	avisar("Agarrá todas las monedas")
+	await esperar_monedas()
+
 	avisar("¡Nivel completado!")
 	await esperar(3.0)
 	get_tree().change_scene_to_file("res://esenas/niveles/tienda.tscn")
@@ -44,6 +54,12 @@ func esperar_que_mueran():
 	while not vivos.is_empty():
 		await esperar(0.5)
 		vivos = vivos.filter(func(e): return is_instance_valid(e))
+
+# Espera hasta que no quede ninguna moneda en el suelo
+func esperar_monedas():
+	await esperar(0.2)
+	while get_tree().get_nodes_in_group("moneda").size() > 0:
+		await esperar(0.5)
 
 func avisar(texto):
 	get_tree().call_group("jugador", "mostrar_oleada", texto)
