@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@export var moneda_escena: PackedScene   # acá va moneda.tscn
+@export var monedas_que_da = 1           # cuánto vale la moneda que suelta
 @export var bala_escena: PackedScene
 @export var vida = 30
 @export var velocidad = 60.0              # qué tan rápido camina
@@ -51,8 +53,16 @@ func recibir_dano(cantidad):
 	elif vida <= 10:
 		sprai.texture = vidabajahitler
 	if vida <= 0:
-		return                   # ya estaba muerto, no suma dos veces
+		return
 	vida -= cantidad
 	if vida <= 0:
-		jugador.sumar_moneda()
+		soltar_moneda()
 		queue_free()
+	
+
+func soltar_moneda():
+	var moneda = moneda_escena.instantiate()
+	moneda.valor = monedas_que_da
+	moneda.global_position = global_position
+	# deferred: no se puede crear una Area2D en medio de un choque de físicas
+	get_tree().current_scene.add_child.call_deferred(moneda)

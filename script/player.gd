@@ -174,8 +174,8 @@ func _on_timer_timeout():
 	create_afterimage()
 	escopeta.create_afterimage()
 
-func sumar_moneda():
-	Datos.monedas += 1
+func sumar_moneda(cantidad = 1):
+	Datos.monedas += cantidad
 	actualizar_monedas()
 
 func actualizar_monedas():
