@@ -33,7 +33,9 @@ const ugh = preload("res://audio/nigaga.mp3")
 @onready var sangre = $SangreParti
 @onready var cam = $Camera2D
 @onready var azul = $CanvasLayer/azul
+@onready var dashtime = $dash
 func _ready():
+	dashtime.timeout.connect(ondashtimeout)
 	# Aplica las mejoras compradas
 	vida_maxima = Datos.calcular_vida_maxima()
 	espera_dash = Datos.calcular_espera_dash()
@@ -74,6 +76,7 @@ func _physics_process(delta):
 		tiempo_dash -= delta
 		direction = direccion_dash
 		velocity = direccion_dash * velocidad_dash
+		dash_cam()
 	else:
 		velocity = direction * speed
 	
@@ -101,6 +104,7 @@ func activar_sandevistan():
 	Engine.time_scale = 0.2
 	speed = velocidad_base * 3
 	sprite.speed_scale = 3.0
+	duracion_dash / 3
 	Tempo.start()
 
 func desactivar_sandevistan():
@@ -114,6 +118,7 @@ func desactivar_sandevistan():
 	speed = velocidad_base
 	sprite.speed_scale = 1.0
 	Tempo.stop()
+	duracion_dash * 3
 
 func animar(direction):
 	if direction == Vector2.ZERO:
@@ -197,5 +202,26 @@ func actualizar_monedas():
 
 func mostrar_oleada(texto):
 	label_oleada.text = texto
+func dash_cam():
+	if not tiemposlow:
+		var taiwan = create_tween()
+		taiwan.tween_property(cam, "zoom", Vector2(3.6, 3.6), 0.05)
+		taiwan.tween_property(cam, "zoom", Vector2(4.0, 4.0), 0.05)
+		dashtime.start()
+func dash_image():
+	var rastro = Sprite2D.new()
+	rastro.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	efectosandevistanimagen.add_child(rastro)
+	rastro.global_position = sprite.global_position
+	rastro.global_rotation = sprite.global_rotation
+	rastro.global_scale = sprite.global_scale
+	rastro.z_index = -1
+	var twin = create_tween()
+	twin.set_parallel(true)
+	twin.tween_property(rastro, "modulate:a", 0.0, 0.5)
+	twin.chain().tween_callback(rastro.queue_free)
+func ondashtimeout():
+	dash_image()
+	dashtime.stop()
 # Elimina las balas enemigas que estén dentro de la zona
 # Elimina las balas enemigas que estén dentro de la zona

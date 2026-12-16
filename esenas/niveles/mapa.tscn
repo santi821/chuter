@@ -74,5 +74,4 @@ script = ExtResource("5_21j7e")
 [node name="genedador-de-enemigos" parent="." unique_id=323203036 instance=ExtResource("5_85xla")]
 position = Vector2(772, 64)
 enemigos = Array[PackedScene]([ExtResource("6_gmxfv"), ExtResource("7_66dup"), ExtResource("4_iqkp4"), ExtResource("9_66dup")])
-cantidad_oleadas = 3
-enemigos_por_oleada = 1
+enemigos_por_oleada = 3

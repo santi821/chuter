@@ -552,6 +552,7 @@ offset_left = -496.0
 offset_top = -403.0
 offset_right = 1771.0
 offset_bottom = 1016.0
+mouse_filter = 2
 color = Color(0, 1, 1, 0.019607844)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=342870544]
@@ -564,3 +565,7 @@ wait_time = 0.05
 script = ExtResource("12_l1clw")
 
 [node name="SangreParti" parent="." unique_id=1475271455 instance=ExtResource("13_l1clw")]
+
+[node name="dash" type="Timer" parent="." unique_id=10692749]
+wait_time = 0.015
+one_shot = true
