@@ -25,3 +25,10 @@ func calcular_perdigones():
 
 func calcular_espera_dash():
 	return 0.8 - 0.1 * mejoras["dash"]
+# Deja todo como al empezar una partida nueva
+func reiniciar():
+	nivel_actual = 0
+	niveles_superados = 0
+	monedas = 0
+	for clave in mejoras:
+		mejoras[clave] = 0
