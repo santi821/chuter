@@ -2,12 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://3wqtwauamanv" path="res://asset/spritetilemap.png" id="1_shl3t"]
 [ext_resource type="PackedScene" uid="uid://c2rtwmdn1rx3o" path="res://esenas/personajes/jugador.tscn" id="2_07wwr"]
+[ext_resource type="PackedScene" uid="uid://456b42w5et3" path="res://esenas/otro/contenevistan.tscn" id="3_66dup"]
 [ext_resource type="PackedScene" uid="uid://dbtyhowtfdmqw" path="res://esenas/arma y enemigos/enemigo_escopeta.tscn" id="4_iqkp4"]
 [ext_resource type="Script" uid="uid://lap5rp3uctx2" path="res://script/panel_debug.gd" id="5_21j7e"]
 [ext_resource type="PackedScene" uid="uid://b7aakdcu02et3" path="res://esenas/arma y enemigos/generardor-de-enemigos-en-general.tscn" id="5_85xla"]
 [ext_resource type="PackedScene" uid="uid://hi8o00tdsrq5" path="res://esenas/arma y enemigos/enemigo2.0.tscn" id="6_gmxfv"]
 [ext_resource type="PackedScene" uid="uid://c3hohovga5jhc" path="res://esenas/arma y enemigos/enemigo_alsador.tscn" id="7_66dup"]
-[ext_resource type="PackedScene" uid="uid://cxq4jw7i1njp3" path="res://esenas/arma y enemigos/Enemigo_Alsador_Mas_Poder.tscn" id="8_gmxfv"]
+[ext_resource type="PackedScene" uid="uid://cxq4jw7i1njp3" path="res://esenas/arma y enemigos/Adam.tscn" id="8_gmxfv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_07wwr"]
 texture = ExtResource("1_shl3t")
@@ -65,12 +66,11 @@ tile_set = SubResource("TileSet_avc3g")
 [node name="jugador" parent="." unique_id=938556221 instance=ExtResource("2_07wwr")]
 position = Vector2(182, 107)
 
-[node name="Contenevistan" type="Node2D" parent="." unique_id=872087276]
+[node name="Contenevistan" parent="." unique_id=474483619 groups=["contenevistan"] instance=ExtResource("3_66dup")]
 
 [node name="panel_debug" type="CanvasLayer" parent="." unique_id=766594492]
 script = ExtResource("5_21j7e")
 
 [node name="genedador-de-enemigos" parent="." unique_id=323203036 instance=ExtResource("5_85xla")]
 position = Vector2(772, 64)
-enemigos = Array[PackedScene]([ExtResource("8_gmxfv"), ExtResource("6_gmxfv"), ExtResource("7_66dup"), ExtResource("4_iqkp4")])
-enemigos_por_oleada = 4
+enemigos = Array[PackedScene]([ExtResource("6_gmxfv"), ExtResource("7_66dup"), ExtResource("4_iqkp4"), ExtResource("8_gmxfv")])

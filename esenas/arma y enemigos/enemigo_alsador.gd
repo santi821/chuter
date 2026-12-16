@@ -9,11 +9,11 @@ extends CharacterBody2D
 @export var distancia_vision = 300.0      # hasta dónde te detecta
 @export var cadencia = 1.5                # segundos entre disparos
 @onready var sprai = $Sprite2D
-@export var isHitler = false
+@export var isHitler: bool
 const vidamediahitler = preload("res://asset/vida_neutra_hitler.png")
 const vidabajahitler = preload("res://asset/vida_baja.png")
 var jugador = null
-@onready var contenevistan = $"../Contenevistan"
+@onready var contenevistan = null
 var tiempo_disparo = 0.0
 @onready var tempo = null
 
@@ -22,8 +22,11 @@ func _ready():
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING   # para juegos vistos desde arriba
 	jugador = get_tree().get_first_node_in_group("jugador")
 	tiempo_disparo = cadencia
+	contenevistan = get_tree().get_first_node_in_group("contenevistan")
 	vida *= Datos.calcular_multiplicador()
 	tempo.timeout.connect(_on_timer_timeout)
+	if not isHitler:
+		monedas_que_da = 10
 
 func _physics_process(delta):
 	if jugador == null:
@@ -78,6 +81,8 @@ func soltar_moneda():
 	# deferred: no se puede crear una Area2D en medio de un choque de físicas
 	get_tree().current_scene.add_child.call_deferred(moneda)
 func create_afterimage():
+	if isHitler:
+		return
 	var rastro = Sprite2D.new()
 	rastro.texture = sprai.texture
 	contenevistan.add_child(rastro)

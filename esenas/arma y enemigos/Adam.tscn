@@ -6,11 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://b38cm7f7mq47s" path="res://asset/cyberpunk_2077_adam_smasher_png_by_fdr1027_di012za-414w-2x.png" id="4_sidtm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xg1kp"]
-size = Vector2(29, 57)
+size = Vector2(36.666668, 77.77778)
 
 [node name="Enemigo-Adam-Smasher" type="CharacterBody2D" unique_id=1832696806]
 scale = Vector2(0.9, 0.9)
-collision_layer = 8
+collision_layer = 11
 script = ExtResource("1_sidtm")
 moneda_escena = ExtResource("2_s1hjq")
 bala_escena = ExtResource("3_qt4ee")
@@ -20,7 +20,7 @@ distancia_frenado = 25.0
 cadencia = 0.3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=405613203]
-position = Vector2(0.5, 3.5)
+position = Vector2(0.5555549, -1.1258655e-06)
 shape = SubResource("RectangleShape2D_xg1kp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=676034956]
