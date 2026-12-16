@@ -30,10 +30,14 @@ const ugh = preload("res://audio/nigaga.mp3")
 @onready var audioplayer = $AudioStreamPlayer2D
 @onready var escopeta = $escopeta
 @onready var menupausa = $CanvasLayer/MenuPausa
+@onready var sangre = $SangreParti
+@onready var cam = $Camera2D
+@onready var azul = $CanvasLayer/azul
 func _ready():
 	# Aplica las mejoras compradas
 	vida_maxima = Datos.calcular_vida_maxima()
 	espera_dash = Datos.calcular_espera_dash()
+	azul.visible = false
 	velocidad_base = speed
 	add_to_group("bala_enemiga")   # para que el parry la reconozca
 
@@ -88,6 +92,10 @@ func controlar_sandevistan(delta_real):
 			activar_sandevistan()
 
 func activar_sandevistan():
+	var taiwan = create_tween()
+	azul.visible = true
+	taiwan.tween_property(cam, "zoom", Vector2(3.9, 3.9), 0.05)
+	taiwan.tween_property(cam, "zoom", Vector2(4.2, 4.2), 0.1)
 	tiemposlow = true
 	tiempo_slow = Datos.calcular_duracion_slow()
 	Engine.time_scale = 0.2
@@ -96,6 +104,10 @@ func activar_sandevistan():
 	Tempo.start()
 
 func desactivar_sandevistan():
+	var taiwan = create_tween()
+	taiwan.tween_property(cam, "zoom", Vector2(3.9, 3.9), 0.05)
+	taiwan.tween_property(cam, "zoom", Vector2(4, 4), 0.3)
+	azul.visible = false
 	tiemposlow = false
 	tiempo_espera_slow = espera_slow
 	Engine.time_scale = 1.0
@@ -122,6 +134,7 @@ func animar(direction):
 			sprite.play("correr para arriba")
 
 func recibir_dano(cantidad):
+	sangre.restart()
 	var twin2 = create_tween()
 	modulate = Color.DARK_RED
 	twin2.tween_property(self, "modulate", Color.WHITE, 0.1)

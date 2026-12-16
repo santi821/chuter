@@ -16,7 +16,7 @@ func _ready():
 	sprite.play("quieto")
 	sprite.animation_finished.connect(volver_a_quieto)
 
-func _process(delta):
+func _process(_delta):
 	look_at(get_global_mouse_position())
 	sprite.flip_v = abs(rotation) > PI / 2
 

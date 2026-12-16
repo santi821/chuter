@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/moneda.tscn" id="2_3mhmr"]
 [ext_resource type="PackedScene" uid="uid://df86qleqnwxhk" path="res://esenas/arma y enemigos/bala_enemiga.tscn" id="2_mfg5i"]
 [ext_resource type="Texture2D" uid="uid://b1pybl3tc7gjy" path="res://asset/hitle2r.png" id="3_eo26a"]
+[ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="5_3mhmr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xg1kp"]
 size = Vector2(29, 57)
@@ -23,3 +24,5 @@ shape = SubResource("RectangleShape2D_xg1kp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=676034956]
 texture = ExtResource("3_eo26a")
+
+[node name="SangreParti" parent="." unique_id=1475271455 instance=ExtResource("5_3mhmr")]

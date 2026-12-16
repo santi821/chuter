@@ -10,6 +10,7 @@ extends CharacterBody2D
 const aw = preload("res://audio/nigatres.mp3")
 var jugador = null
 var tiempo_ataque = 0.0
+@onready var sangre = $SangreParti
 
 func _ready():
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -38,9 +39,10 @@ func _physics_process(delta):
 	move_and_slide()
 
 func recibir_dano(cantidad):
+	sangre.restart()
 	var twin2 = create_tween()
 	modulate = Color.DARK_RED
-	twin2.tween_property(self, "modulate", Color.WHITE, 0.05)
+	twin2.tween_property(self, "modulate", Color.WHITE, 0.1)
 	AudioPlayeroDeEnemigo.stream = aw
 	AudioPlayeroDeEnemigo.play()
 	if vida <= 0:

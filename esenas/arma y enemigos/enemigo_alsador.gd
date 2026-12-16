@@ -16,6 +16,7 @@ var jugador = null
 @onready var contenevistan = null
 var tiempo_disparo = 0.0
 @onready var tempo = null
+@onready var sangre = $SangreParti
 
 func _ready():
 	tempo = get_tree().get_first_node_in_group("tempo")
@@ -59,9 +60,10 @@ func disparar():
 	get_tree().current_scene.add_child(bala)
 
 func recibir_dano(cantidad):
+	sangre.restart()
 	var twin2 = create_tween()
 	modulate = Color.DARK_RED
-	twin2.tween_property(self, "modulate", Color.WHITE, 0.05)
+	twin2.tween_property(self, "modulate", Color.WHITE, 0.1)
 	if vida <= 20 and vida > 10 and isHitler:
 		sprai.texture = vidamediahitler
 	elif vida <= 10 and isHitler:

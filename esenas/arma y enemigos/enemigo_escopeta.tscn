@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://df86qleqnwxhk" path="res://esenas/arma y enemigos/bala_enemiga.tscn" id="2_6y3ur"]
 [ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/moneda.tscn" id="2_m7fq6"]
 [ext_resource type="Texture2D" uid="uid://ccv6h66kw4w0y" path="res://asset/benjamin_full_vida.png" id="4_6y3ur"]
+[ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="5_m7fq6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m7fq6"]
 radius = 14.0
@@ -21,3 +22,5 @@ texture = ExtResource("4_6y3ur")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2079711427]
 position = Vector2(0, 4)
 shape = SubResource("CapsuleShape2D_m7fq6")
+
+[node name="SangreParti" parent="." unique_id=1475271455 instance=ExtResource("5_m7fq6")]
