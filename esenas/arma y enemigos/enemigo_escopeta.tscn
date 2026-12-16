@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://dbtyhowtfdmqw"]
 
 [ext_resource type="Script" uid="uid://lglyewc7c1ps" path="res://script/enemigo_escopeta.gd" id="1_xncrb"]
-[ext_resource type="Texture2D" uid="uid://db54xyom2hq1q" path="res://icon.svg" id="2_5icv5"]
 [ext_resource type="PackedScene" uid="uid://df86qleqnwxhk" path="res://esenas/arma y enemigos/bala_enemiga.tscn" id="2_6y3ur"]
 [ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/moneda.tscn" id="2_m7fq6"]
+[ext_resource type="Texture2D" uid="uid://ccv6h66kw4w0y" path="res://asset/benjamin_full_vida.png" id="4_6y3ur"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6y3ur"]
-size = Vector2(25, 26)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m7fq6"]
+radius = 14.0
+height = 56.0
 
 [node name="enemigo-escopeta" type="CharacterBody2D" unique_id=1755663446]
 script = ExtResource("1_xncrb")
 moneda_escena = ExtResource("2_m7fq6")
 bala_escena = ExtResource("2_6y3ur")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2079711427]
-position = Vector2(0.5, 0)
-shape = SubResource("RectangleShape2D_6y3ur")
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=575450129]
-scale = Vector2(0.203125, 0.203125)
-texture = ExtResource("2_5icv5")
+texture = ExtResource("4_6y3ur")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2079711427]
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_m7fq6")
