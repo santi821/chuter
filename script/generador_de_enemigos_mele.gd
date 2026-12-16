@@ -9,6 +9,7 @@ extends Node2D
 var vivos = []   # enemigos de la oleada actual
 
 func _ready() -> void:
+	enemigos_por_oleada += Datos.niveles_superados   # +1 enemigo por cada nivel superado
 	iniciar_oleadas()
 
 func iniciar_oleadas():
