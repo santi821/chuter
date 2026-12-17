@@ -174,7 +174,7 @@ cadencia = 5.0
 scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_si5n7")
 animation = &"atack"
-frame_progress = 0.7660146
+frame_progress = 0.9188086
 offset = Vector2(-3, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1539627496]
@@ -186,12 +186,12 @@ shape = SubResource("CircleShape2D_tclrc")
 [node name="SangreParti" parent="." unique_id=1475271455 instance=ExtResource("3_l6vmp")]
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1571488213]
-position = Vector2(8, 5)
+position = Vector2(8.1, 5.1)
 target_position = Vector2(0, 100)
 collide_with_areas = true
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1026176982]
-position = Vector2(8, 5)
+position = Vector2(8.1, 5.1)
 points = PackedVector2Array(0, 0, 0, 0)
 width = 3.0
 width_curve = SubResource("Curve_inkac")

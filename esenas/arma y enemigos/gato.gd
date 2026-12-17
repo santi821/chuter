@@ -6,6 +6,8 @@ extends CharacterBody2D
 @onready var linea := $Line2D
 @export var vida = 40
 @onready var disparando = false
+var punto_mira = Vector2.ZERO
+@export var suavidad_mira = 3.0   # más bajo = más retraso
 @export var velocidad = 60.0              # qué tan rápido camina
 @export var distancia_frenado = 100.0     # a cuántos px de vos se queda
 @export var distancia_vision = 300.0      # hasta dónde te detecta
@@ -19,9 +21,15 @@ func _ready():
 	sprai.play("idle")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING   # para juegos vistos desde arriba
 	jugador = get_tree().get_first_node_in_group("jugador")
+	punto_mira = jugador.global_position
 	tiempo_disparo = cadencia
 	vida *= Datos.calcular_multiplicador()
 func _physics_process(delta):
+	punto_mira = punto_mira.lerp(jugador.global_position, suavidad_mira * delta)
+	punto_mira = jugador.global_position
+	var dir = global_position.direction_to(punto_mira)
+	nigacast.target_position = nigacast.to_local(global_position + dir * distancia_vision)
+	nigacast.force_raycast_update()
 	if jugador == null:
 		return
 	tiempo_disparo -= delta
@@ -68,12 +76,18 @@ func carlos():
 	if sprai.frame == 4:
 		lineareset()
 		hacerlinea_rigga()
-		tiempo.start()
+		tiempo.start() #este es el tiempo en el que se dispara
 		disparando = true
 func lineareset():
-	linea.points[1] = Vector2.ZERO
+	linea.set_point_position(1, Vector2.ZERO)
 func _on_timer_timeout():
 	lineareset()
-	tiempo_disparo = cadencia
+	disparando = false
+	tiempo_disparo = cadencia #este es el cooldown despues de disparar maldito rojo
 func hacerlinea_rigga():
-	linea.set_point_position(1, linea.to_local(nigacast.get_collision_point())) 
+	if nigacast.is_colliding():
+		# el rayo chocó con algo: la línea llega hasta el punto de choque
+		linea.set_point_position(1, linea.to_local(nigacast.get_collision_point()))
+	else:
+		# no chocó con nada: la línea llega hasta el final del rayo (evita un punto inválido)
+		linea.set_point_position(1, linea.to_local(nigacast.to_global(nigacast.target_position)))
