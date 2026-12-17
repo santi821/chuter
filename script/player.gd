@@ -168,7 +168,8 @@ func morir():
 
 func reintentar():
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	Datos.reiniciar()
+	get_tree().change_scene_to_file(Datos.NIVELES[0])   # vuelve al primer nivel
 
 func salir():
 	get_tree().quit()

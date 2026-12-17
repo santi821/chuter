@@ -41,11 +41,12 @@ func continuar():
 # Carga el nivel desde cero
 func reiniciar():
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	Datos.reiniciar()
+	get_tree().change_scene_to_file(Datos.NIVELES[0])
 
-# Vuelve al menú principal
 func ir_al_menu():
-	get_tree().paused = false # si no, el menú queda congelado
+	get_tree().paused = false
+	Datos.reiniciar()
 	get_tree().change_scene_to_file("res://esenas/main_menu.tscn")
 
 # Cierra el juego
