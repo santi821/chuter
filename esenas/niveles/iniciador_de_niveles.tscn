@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cphylwulqjsbe"]
+
+[ext_resource type="Script" uid="uid://devg2krhcq5p5" path="res://script/iniciador_de_niveles.gd" id="1_fk7kl"]
+[ext_resource type="Texture2D" uid="uid://db54xyom2hq1q" path="res://icon.svg" id="1_hpwcj"]
+[ext_resource type="PackedScene" uid="uid://c2rtwmdn1rx3o" path="res://esenas/personajes/jugador.tscn" id="3_o8wca"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fk7kl"]
+size = Vector2(121, 123)
+
+[node name="iniciador-de-niveles" type="Area2D" unique_id=584502673]
+script = ExtResource("1_fk7kl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1263274792]
+position = Vector2(-0.5, -1.5)
+shape = SubResource("RectangleShape2D_fk7kl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=877937748]
+modulate = Color(0, 18.892157, 18.892157, 1)
+texture = ExtResource("1_hpwcj")
+
+[node name="jugador" parent="." unique_id=938556221 instance=ExtResource("3_o8wca")]
+position = Vector2(137, 12)
