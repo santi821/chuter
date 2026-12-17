@@ -1,34 +1,26 @@
 extends CharacterBody2D
 
 @export var moneda_escena: PackedScene   # acá va moneda.tscn
-@export var monedas_que_da = 2          # cuánto vale la moneda que suelta
-@export var bala_escena: PackedScene
-@export var vida = 30
+@export var monedas_que_da = 7          # cuánto vale la moneda que suelta
+@onready var nigacast:= $RayCast2D
+@onready var linea := $Line2D
+@export var vida = 40
+@onready var disparando = false
 @export var velocidad = 60.0              # qué tan rápido camina
 @export var distancia_frenado = 100.0     # a cuántos px de vos se queda
 @export var distancia_vision = 300.0      # hasta dónde te detecta
 @export var cadencia = 1.5                # segundos entre disparos
-@onready var sprai = $Sprite2D
-@export var isHitler: bool
-const vidamediahitler = preload("res://asset/vida_neutra_hitler.png")
-const vidabajahitler = preload("res://asset/vida_baja.png")
+@onready var sprai = $AnimatedSprite2D
 var jugador = null
-@onready var contenevistan = null
 var tiempo_disparo = 0.0
-@onready var tempo = null
+@onready var tiempo = $Tiempo
 @onready var sangre = $SangreParti
-
 func _ready():
-	tempo = get_tree().get_first_node_in_group("tempo")
+	sprai.play("idle")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING   # para juegos vistos desde arriba
 	jugador = get_tree().get_first_node_in_group("jugador")
 	tiempo_disparo = cadencia
-	contenevistan = get_tree().get_first_node_in_group("contenevistan")
 	vida *= Datos.calcular_multiplicador()
-	tempo.timeout.connect(_on_timer_timeout)
-	if not isHitler:
-		monedas_que_da = 10
-
 func _physics_process(delta):
 	if jugador == null:
 		return
@@ -41,33 +33,21 @@ func _physics_process(delta):
 	else:
 		velocity = Vector2.ZERO
 	move_and_slide()
+	if distancia < distancia_vision and tiempo_disparo <= 0 and nigacast.is_colliding():
+		sprai.play("atack")
+		carlos()
 
-	if distancia < distancia_vision and tiempo_disparo <= 0:
-		disparar()
-	if jugador.tiemposlow == true and not isHitler:
-		velocidad = 300
-		cadencia = 0.1
-	elif jugador.tiemposlow == false and not isHitler:
-		velocidad = 100
-		cadencia = 0.3
 
-func disparar():
-	tiempo_disparo = cadencia
-	var bala = bala_escena.instantiate()
-	bala.global_position = global_position
-	bala.direccion = global_position.direction_to(jugador.global_position)
-	bala.dano *= Datos.calcular_multiplicador()
-	get_tree().current_scene.add_child(bala)
 
 func recibir_dano(cantidad):
 	sangre.restart()
 	var twin2 = create_tween()
 	modulate = Color.DARK_RED
 	twin2.tween_property(self, "modulate", Color.WHITE, 0.1)
-	if vida <= 20 and vida > 10 and isHitler:
-		sprai.texture = vidamediahitler
-	elif vida <= 10 and isHitler:
-		sprai.texture = vidabajahitler
+	#if vida <= 20 and vida > 10:
+		#sprai.texture =
+	#elif vida <= 10:
+		#sprai.texture = 
 	if vida <= 0:
 		return
 	vida -= cantidad
@@ -82,22 +62,18 @@ func soltar_moneda():
 	moneda.global_position = global_position
 	# deferred: no se puede crear una Area2D en medio de un choque de físicas
 	get_tree().current_scene.add_child.call_deferred(moneda)
-func create_afterimage():
-	if isHitler:
-		return
-	var rastro = Sprite2D.new()
-	rastro.texture = sprai.texture
-	contenevistan.add_child(rastro)
-	rastro.global_position = sprai.global_position
-	rastro.global_rotation = sprai.global_rotation
-	rastro.global_scale = sprai.global_scale
-	rastro.z_index = -1
-	var twin = create_tween()
-	twin.set_parallel(true)
-	twin.tween_property(rastro, "modulate:a", 0.0, 0.5)
-	twin.tween_property(rastro, "modulate:r", 0.1, 0.5)
-	twin.tween_property(rastro, "modulate:g", 1.2, 0.3)
-	twin.tween_property(rastro, "modulate:b", 1.5, 1.1)
-	twin.chain().tween_callback(rastro.queue_free)
+func carlos():
+	while sprai.is_playing() and sprai.frame != 4:
+		await sprai.frame_changed
+	if sprai.frame == 4:
+		lineareset()
+		hacerlinea_rigga()
+		tiempo.start()
+		disparando = true
+func lineareset():
+	linea.points[1] = Vector2.ZERO
 func _on_timer_timeout():
-	create_afterimage()
+	lineareset()
+	tiempo_disparo = cadencia
+func hacerlinea_rigga():
+	linea.set_point_position(1, linea.to_local(nigacast.get_collision_point())) 

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dbtyhowtfdmqw" path="res://esenas/arma y enemigos/enemigo_escopeta.tscn" id="4_iqkp4"]
 [ext_resource type="Script" uid="uid://lap5rp3uctx2" path="res://script/panel_debug.gd" id="5_21j7e"]
 [ext_resource type="PackedScene" uid="uid://b7aakdcu02et3" path="res://esenas/arma y enemigos/generardor-de-enemigos-en-general.tscn" id="5_85xla"]
+[ext_resource type="PackedScene" uid="uid://bapgcb45td7h1" path="res://esenas/arma y enemigos/Gato.tscn" id="6_6j0mu"]
 [ext_resource type="PackedScene" uid="uid://hi8o00tdsrq5" path="res://esenas/arma y enemigos/enemigo2.0.tscn" id="6_gmxfv"]
 [ext_resource type="PackedScene" uid="uid://c3hohovga5jhc" path="res://esenas/arma y enemigos/enemigo_alsador.tscn" id="7_66dup"]
 [ext_resource type="PackedScene" uid="uid://cxq4jw7i1njp3" path="res://esenas/arma y enemigos/Adam.tscn" id="9_66dup"]
@@ -73,5 +74,5 @@ script = ExtResource("5_21j7e")
 
 [node name="genedador-de-enemigos" parent="." unique_id=323203036 instance=ExtResource("5_85xla")]
 position = Vector2(772, 64)
-enemigos = Array[PackedScene]([ExtResource("6_gmxfv"), ExtResource("7_66dup"), ExtResource("4_iqkp4"), ExtResource("9_66dup")])
+enemigos = Array[PackedScene]([ExtResource("6_6j0mu"), ExtResource("6_gmxfv"), ExtResource("7_66dup"), ExtResource("4_iqkp4"), ExtResource("9_66dup")])
 enemigos_por_oleada = 3
