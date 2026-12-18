@@ -34,6 +34,7 @@ const ugh = preload("res://audio/nigaga.mp3")
 @onready var cam = $Camera2D
 @onready var azul = $CanvasLayer/azul
 @onready var dashtime = $dash
+var twin_parpadeorigga : Tween
 func _ready():
 	dashtime.timeout.connect(ondashtimeout)
 	# Aplica las mejoras compradas
@@ -139,10 +140,16 @@ func animar(direction):
 			sprite.play("correr para arriba")
 
 func recibir_dano(cantidad):
+	if not sangre.emitting:
+		sangre.restart()
+	else:
+		sangre.duplicate()
 	sangre.restart()
-	var twin2 = create_tween()
-	modulate = Color.DARK_RED
-	twin2.tween_property(self, "modulate", Color.WHITE, 0.1)
+	if twin_parpadeorigga:
+		twin_parpadeorigga.kill()          # mata el tween anterior para que no pelee con el nuevo
+	modulate = Color.DARK_RED     # reinicia el color desde cero en cada herida
+	twin_parpadeorigga = create_tween()
+	twin_parpadeorigga.tween_property(self, "modulate", Color.WHITE, 0.1)
 	if vida <= 0:
 		return
 	vida -= cantidad

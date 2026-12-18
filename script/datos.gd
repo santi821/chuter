@@ -9,13 +9,12 @@ const NIVELES = [
 	"res://esenas/niveles/mapa.tscn",
 	"res://esenas/niveles/nivel_2.tscn",
 ]
-
 var nivel_actual = 0   # posición en la lista NIVELES
 var monedas = 0
-var mejoras = {"sandevistan": 0, "vida": 0, "perdigones": 0, "dash": 0}   # nivel de cada mejora
+var mejoras = {"sandevistan": 0, "vida": 0, "perdigones": 0, "dash": 0, "jabonengel": 1, "danoescopeta": 0}   # nivel de cada mejora
 
 func calcular_duracion_slow():
-	return 30.0 + 5.0 * mejoras["sandevistan"]
+	return 30.0 - 5.0 * mejoras["sandevistan"]
 
 func calcular_vida_maxima():
 	return 100 + 25 * mejoras["vida"]
@@ -25,6 +24,10 @@ func calcular_perdigones():
 
 func calcular_espera_dash():
 	return 0.8 - 0.1 * mejoras["dash"]
+func calcular_jabon_en_gel():
+	return 1 + 0.1 * mejoras["jabonengel"]
+func calcular_danoescopeta():
+	return 10 + 5 * mejoras ["dano"]
 # Deja todo como al empezar una partida nueva
 func reiniciar():
 	nivel_actual = 0

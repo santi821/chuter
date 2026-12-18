@@ -11,11 +11,12 @@ size = Vector2(32.22222, 72.22222)
 
 [node name="Enemigo-Adam-Smasher" type="CharacterBody2D" unique_id=1832696806]
 scale = Vector2(0.9, 0.9)
-collision_layer = 11
+collision_layer = 8
+collision_mask = 11
 script = ExtResource("1_sidtm")
 moneda_escena = ExtResource("2_s1hjq")
 bala_escena = ExtResource("3_qt4ee")
-vida = 200
+vida = 150
 velocidad = 200.0
 distancia_frenado = 25.0
 cadencia = 0.3

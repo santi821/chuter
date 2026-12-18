@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var moneda_escena: PackedScene   # acá va moneda.tscn
-@export var monedas_que_da = 2          # cuánto vale la moneda que suelta
+@export var monedas_que_da = 5         # cuánto vale la moneda que suelta
 @export var bala_escena: PackedScene
 @export var vida = 30
 @export var velocidad = 60.0              # qué tan rápido camina
@@ -27,7 +27,7 @@ func _ready():
 	vida *= Datos.calcular_multiplicador()
 	tempo.timeout.connect(_on_timer_timeout)
 	if not isHitler:
-		monedas_que_da = 10
+		monedas_que_da = 15
 
 func _physics_process(delta):
 	if jugador == null:
