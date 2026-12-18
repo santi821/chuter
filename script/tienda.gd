@@ -20,6 +20,7 @@ func _ready():
 	var caja = VBoxContainer.new()
 	centro.add_child(caja)
 	caja.add_child(label_monedas)
+	
 
 	for clave in NOMBRES:
 		var boton = Button.new()
@@ -28,10 +29,9 @@ func _ready():
 		botones[clave] = boton
 
 	var seguir = Button.new()
-	seguir.text = "Siguiente nivel"
-	seguir.pressed.connect(siguiente_nivel)
+	seguir.text = "Volver al lobby"
+	seguir.pressed.connect(volver)
 	caja.add_child(seguir)
-	actualizar()
 
 # Devuelve cuánto cuesta cada mejora
 func precio(clave):
@@ -58,7 +58,5 @@ func actualizar():
 		botones[clave].text = "%s  (nivel %d) - %d monedas" % [NOMBRES[clave], nivel, precio(clave)]
 		botones[clave].disabled = Datos.monedas < precio(clave) or nivel >= MAXIMOS[clave]
 
-func siguiente_nivel():
-	Datos.niveles_superados += 1
-	Datos.nivel_actual = min(Datos.nivel_actual + 1, Datos.NIVELES.size() - 1)
-	get_tree().change_scene_to_file(Datos.NIVELES[Datos.nivel_actual])
+func volver():
+	get_tree().change_scene_to_file(Datos.LOBBY)

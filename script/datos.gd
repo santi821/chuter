@@ -32,3 +32,9 @@ func reiniciar():
 	monedas = 0
 	for clave in mejoras:
 		mejoras[clave] = 0
+const LOBBY = "res://esenas/niveles/lobby.tscn"
+
+# Se llama al completar un nivel: sube la dificultad y pasa al siguiente mapa
+func terminar_nivel():
+	niveles_superados += 1
+	nivel_actual = min(nivel_actual + 1, NIVELES.size() - 1)

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://s3ey3pxmu4cj"]
+
+[ext_resource type="PackedScene" uid="uid://c2rtwmdn1rx3o" path="res://esenas/personajes/jugador.tscn" id="1_si3u6"]
+[ext_resource type="PackedScene" uid="uid://456b42w5et3" path="res://esenas/otro/contenevistan.tscn" id="2_o3ts2"]
+[ext_resource type="PackedScene" uid="uid://3u34aw6yfy3o" path="res://esenas/niveles/puerta_a_la_tienda.tscn" id="3_rnmne"]
+[ext_resource type="PackedScene" uid="uid://cphylwulqjsbe" path="res://esenas/niveles/iniciador_de_niveles.tscn" id="4_l7x6n"]
+
+[node name="lobby" type="Node2D" unique_id=1365065349]
+
+[node name="jugador" parent="." unique_id=938556221 instance=ExtResource("1_si3u6")]
+
+[node name="Contenevistan" parent="." unique_id=474483619 instance=ExtResource("2_o3ts2")]
+
+[node name="PuertaTienda" parent="." unique_id=604538105 instance=ExtResource("3_rnmne")]
+position = Vector2(117, -41)
+escena_destino = "uid://biqoksex3lt70"
+
+[node name="PuertaNivel" parent="." unique_id=584502673 instance=ExtResource("4_l7x6n")]
+position = Vector2(-61, -94)
+escena_destino = "uid://d3rpcrrrnlsaa"

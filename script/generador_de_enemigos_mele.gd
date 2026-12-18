@@ -21,6 +21,8 @@ func _ready() -> void:
 
 func iniciar_oleadas():
 	await esperar(2.0)
+	Datos.terminar_nivel()
+	get_tree().change_scene_to_file(Datos.LOBBY)
 
 	for oleada in range(cantidad_oleadas):
 		avisar("Oleada " + str(oleada + 1) + " / " + str(cantidad_oleadas))
