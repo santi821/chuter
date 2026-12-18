@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://bapgcb45td7h1"]
+
+[ext_resource type="Script" uid="uid://3vt268a63yry" path="res://esenas/arma y enemigos/gato.gd" id="1_0xppk"]
+[ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/moneda.tscn" id="2_inkac"]
+[ext_resource type="Texture2D" uid="uid://crfd0qm8si5r7" path="res://asset/Sprite-0001-Sheet.png" id="2_tclrc"]
+[ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="3_l6vmp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6vmp"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2o8l3"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_inkac"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0s3m"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tv6qo"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky522"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3bt2"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e85xv"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8vfw"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivdq0"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5sddf"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6ixi"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfu5m"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qx7an"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrfbe"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(256, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exlak"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apq51"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t2eh4"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(128, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tclrc"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_si5n7"]
+atlas = ExtResource("2_tclrc")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_si5n7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6vmp")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_2o8l3")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_inkac")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_e0s3m")
+}, {
+"duration": 8.0,
+"texture": SubResource("AtlasTexture_tv6qo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ky522")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3bt2")
+}, {
+"duration": 0.75,
+"texture": SubResource("AtlasTexture_e85xv")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_b8vfw")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ivdq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5sddf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6ixi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfu5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qx7an")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_jrfbe")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_exlak")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_apq51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2eh4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6vmp")
+}],
+"loop": false,
+"name": &"atack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tclrc")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_si5n7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tclrc"]
+radius = 22.36068
+
+[sub_resource type="Curve" id="Curve_inkac"]
+_data = [Vector2(0.014285713, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.6067416), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Gato" type="CharacterBody2D" unique_id=2093886019]
+script = ExtResource("1_0xppk")
+moneda_escena = ExtResource("2_inkac")
+monedas_que_da = null
+vida = null
+suavidad_mira = null
+velocidad = null
+distancia_frenado = null
+distancia_vision = null
+cadencia = 5.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=848967646]
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_si5n7")
+animation = &"atack"
+offset = Vector2(-3, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1539627496]
+position = Vector2(0, 11.5)
+shape = SubResource("CircleShape2D_tclrc")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=372454252]
+
+[node name="SangreParti" parent="." unique_id=1475271455 instance=ExtResource("3_l6vmp")]
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1571488213]
+position = Vector2(8.1, 5.1)
+target_position = Vector2(0, 100)
+collide_with_areas = true
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1026176982]
+position = Vector2(8.1, 5.1)
+points = PackedVector2Array(0, 0, 0, 0)
+width = 3.0
+width_curve = SubResource("Curve_inkac")
+default_color = Color(0.827451, 0.13725491, 0, 1)
+
+[node name="Tiempo" type="Timer" parent="." unique_id=1503357934]
+wait_time = 3.0

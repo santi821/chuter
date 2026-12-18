@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/moneda.tscn" id="2_inkac"]
 [ext_resource type="Texture2D" uid="uid://crfd0qm8si5r7" path="res://asset/Sprite-0001-Sheet.png" id="2_tclrc"]
 [ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="3_l6vmp"]
+[ext_resource type="Texture2D" uid="uid://c0gou8pxxwnun" path="res://asset/Spriteado01-Sheet.png" id="4_inkac"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l6vmp"]
 atlas = ExtResource("2_tclrc")
@@ -81,10 +82,6 @@ region = Rect2(128, 192, 64, 64)
 atlas = ExtResource("2_tclrc")
 region = Rect2(0, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_si5n7"]
-atlas = ExtResource("2_tclrc")
-region = Rect2(64, 0, 64, 64)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_si5n7"]
 animations = [{
 "frames": [{
@@ -100,7 +97,7 @@ animations = [{
 "duration": 0.5,
 "texture": SubResource("AtlasTexture_e0s3m")
 }, {
-"duration": 6.0,
+"duration": 8.0,
 "texture": SubResource("AtlasTexture_tv6qo")
 }, {
 "duration": 1.0,
@@ -109,13 +106,13 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_f3bt2")
 }, {
-"duration": 0.75,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_e85xv")
 }, {
-"duration": 0.5,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_b8vfw")
 }, {
-"duration": 0.5,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_ivdq0")
 }, {
 "duration": 1.0,
@@ -141,17 +138,20 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_t2eh4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6vmp")
 }],
-"loop": true,
+"loop": false,
 "name": &"atack",
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 1.25,
 "texture": SubResource("AtlasTexture_tclrc")
 }, {
-"duration": 1.5,
-"texture": SubResource("AtlasTexture_si5n7")
+"duration": 1.25,
+"texture": ExtResource("4_inkac")
 }],
 "loop": true,
 "name": &"idle",
@@ -159,13 +159,15 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tclrc"]
-radius = 22.36068
+radius = 14.035668
 
 [sub_resource type="Curve" id="Curve_inkac"]
-_data = [Vector2(0.014285713, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.6067416), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.014285713, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.30337083), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [node name="Gato" type="CharacterBody2D" unique_id=2093886019]
+collision_layer = 8
+collision_mask = 129
 script = ExtResource("1_0xppk")
 moneda_escena = ExtResource("2_inkac")
 cadencia = 5.0
@@ -173,12 +175,11 @@ cadencia = 5.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=848967646]
 scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_si5n7")
-animation = &"atack"
-frame_progress = 0.9188086
+animation = &"idle"
 offset = Vector2(-3, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1539627496]
-position = Vector2(0, 11.5)
+position = Vector2(0, 8)
 shape = SubResource("CircleShape2D_tclrc")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=372454252]
@@ -187,15 +188,32 @@ shape = SubResource("CircleShape2D_tclrc")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1571488213]
 position = Vector2(8.1, 5.1)
-target_position = Vector2(0, 100)
+target_position = Vector2(0, 300)
+collision_mask = 130
 collide_with_areas = true
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1026176982]
+z_index = 20
 position = Vector2(8.1, 5.1)
 points = PackedVector2Array(0, 0, 0, 0)
 width = 3.0
 width_curve = SubResource("Curve_inkac")
-default_color = Color(0.827451, 0.13725491, 0, 1)
+default_color = Color(1, 0.2518391, 0.26406804, 1)
 
 [node name="Tiempo" type="Timer" parent="." unique_id=1503357934]
-wait_time = 4.0
+wait_time = 3.0
+
+[node name="laserparti" type="CPUParticles2D" parent="." unique_id=259456812]
+modulate = Color(1, 0.2509804, 0.2627451, 1)
+emitting = false
+amount = 15
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.85
+fixed_fps = 24
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 14.0
+initial_velocity_max = 14.0
+scale_amount_min = 0.7
+scale_amount_max = 1.5

@@ -2,9 +2,11 @@ extends CharacterBody2D
 
 @export var moneda_escena: PackedScene   # acá va moneda.tscn
 @export var monedas_que_da = 7          # cuánto vale la moneda que suelta
-@onready var nigacast:= $RayCast2D
+@onready var nigacast: RayCast2D = $RayCast2D
 @onready var linea := $Line2D
-@export var vida = 40
+@export var vida = 60
+@onready var damage_buffer = 0.0
+const dps := 5
 @onready var disparando = false
 var punto_mira = Vector2.ZERO
 @export var suavidad_mira = 3.0   # más bajo = más retraso
@@ -13,38 +15,66 @@ var punto_mira = Vector2.ZERO
 @export var distancia_vision = 300.0      # hasta dónde te detecta
 @export var cadencia = 1.5                # segundos entre disparos
 @onready var sprai = $AnimatedSprite2D
+@onready var recargando = false
 var jugador = null
 var tiempo_disparo = 0.0
 @onready var tiempo = $Tiempo
+@onready var laserparti = $laserparti
+var colision_jugador = null
 @onready var sangre = $SangreParti
+@export var intervalo_chispa = 0.08   # cada cuántos segundos sale una ráfaga nueva
+var tiempo_chispa = 0.0
+@export var largo_laser = 2000.0   # alcance real del rayo, independiente de la visión
+@export var tiempo_carga = 0.4     # segundos que tarda el láser en llegar a su largo completo
+var progreso_laser = 0.0   #0 = nada, 1 = si.
 func _ready():
+	laserparti.top_level = true
 	sprai.play("idle")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING   # para juegos vistos desde arriba
 	jugador = get_tree().get_first_node_in_group("jugador")
-	punto_mira = jugador.global_position
+	colision_jugador = jugador.get_node("CollisionShape2D")
+	punto_mira = colision_jugador.global_position
 	tiempo_disparo = cadencia
+	tiempo.timeout.connect(_on_timer_timeout)
 	vida *= Datos.calcular_multiplicador()
 func _physics_process(delta):
-	punto_mira = punto_mira.lerp(jugador.global_position, suavidad_mira * delta)
-	punto_mira = jugador.global_position
-	var dir = global_position.direction_to(punto_mira)
-	nigacast.target_position = nigacast.to_local(global_position + dir * distancia_vision)
-	nigacast.force_raycast_update()
 	if jugador == null:
 		return
+		print("No hay jugador, nigga - gato")
+	punto_mira = punto_mira.lerp(colision_jugador.global_position, suavidad_mira * delta)
+	var dir = global_position.direction_to(punto_mira)
+	nigacast.target_position = nigacast.to_local(global_position + dir * 600)
+	nigacast.force_raycast_update()
 	tiempo_disparo -= delta
 	var distancia = global_position.distance_to(jugador.global_position)
-
+	if sprai.animation == "atack" and (sprai.frame == 18 or not sprai.is_playing()):
+		sprai.play("idle")
 	# Camina solo si te ve y todavía está lejos
-	if distancia < distancia_vision and distancia > distancia_frenado:
+	if distancia < distancia_vision and distancia > distancia_frenado and not disparando:
 		velocity = global_position.direction_to(jugador.global_position) * velocidad
 	else:
 		velocity = Vector2.ZERO
 	move_and_slide()
-	if distancia < distancia_vision and tiempo_disparo <= 0 and nigacast.is_colliding():
+	if distancia < distancia_vision and tiempo_disparo <= 0 and not recargando and not disparando and nigacast.is_colliding():
 		sprai.play("atack")
 		carlos()
-
+	if sprai.animation == "atack" and sprai.frame >= 4 and sprai.frame <= 13:
+		progreso_laser = min(progreso_laser + delta / tiempo_carga, 1.0)
+		hacerlinea_rigga()
+	else:
+		lineareset()
+		disparando = false
+	if nigacast.is_colliding() and sprai.animation == "atack" and sprai.frame >= 4 and sprai.frame <= 13 and progreso_laser >= 1.0:
+		var collider := nigacast.get_collider()
+		if collider.is_in_group("jugador"):
+			damage_buffer += dps * delta
+			if damage_buffer >= 1.0:
+				var whole_damage := int(damage_buffer)
+				collider.recibir_dano(whole_damage)
+				damage_buffer -= whole_damage 
+	else:
+		damage_buffer = 0.0 # Resets leftover fractional damage when the ray misses
+	
 
 
 func recibir_dano(cantidad):
@@ -73,21 +103,41 @@ func soltar_moneda():
 func carlos():
 	while sprai.is_playing() and sprai.frame != 4:
 		await sprai.frame_changed
-	if sprai.frame == 4:
-		lineareset()
-		hacerlinea_rigga()
-		tiempo.start() #este es el tiempo en el que se dispara
-		disparando = true
+	disparando = true
+	while sprai.frame <= 13 and sprai.is_playing():
+		await sprai.frame_changed
+	if recargando == false:
+		recargando = true
+		tiempo.start()
 func lineareset():
 	linea.set_point_position(1, Vector2.ZERO)
+	laserparti.emitting = false
+	progreso_laser = 0.0 
 func _on_timer_timeout():
-	lineareset()
-	disparando = false
-	tiempo_disparo = cadencia #este es el cooldown despues de disparar maldito rojo
+	recargando = false #este es el cooldown despues de disparar maldito rojo
 func hacerlinea_rigga():
+	var punto_final: Vector2
 	if nigacast.is_colliding():
-		# el rayo chocó con algo: la línea llega hasta el punto de choque
-		linea.set_point_position(1, linea.to_local(nigacast.get_collision_point()))
+		punto_final = nigacast.get_collision_point()   # chocó con jugador o pared
 	else:
-		# no chocó con nada: la línea llega hasta el final del rayo (evita un punto inválido)
-		linea.set_point_position(1, linea.to_local(nigacast.to_global(nigacast.target_position)))
+		punto_final = punto_mira                       # no chocó: cae al piso donde apuntaba
+	var local = linea.to_local(punto_final) * progreso_laser   # el láser crece desde el gato
+	linea.set_point_position(1, local)
+	tiempo_chispa -= get_physics_process_delta_time()
+	if tiempo_chispa <= 0:
+		tiempo_chispa = intervalo_chispa
+		if nigacast.is_colliding():
+			crear_chispas(punto_final, nigacast.get_collision_normal())
+		else:
+			crear_chispas(punto_final)   # piso
+func crear_chispas(pos: Vector2, normal := Vector2.ZERO):
+	var s = laserparti.duplicate()
+	s.one_shot = true
+	s.top_level = true
+	s.emitting = false
+	get_tree().current_scene.add_child(s)
+	s.global_position = pos
+	if normal != Vector2.ZERO:
+		s.rotation = normal.angle()   # las chispas salen rebotando de la pared
+	s.emitting = true
+	s.finished.connect(s.queue_free)

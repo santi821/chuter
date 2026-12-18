@@ -50,7 +50,7 @@ texture = ExtResource("1_shl3t")
 8:4/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_avc3g"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 129
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_07wwr")
 
@@ -74,5 +74,5 @@ script = ExtResource("5_21j7e")
 
 [node name="genedador-de-enemigos" parent="." unique_id=323203036 instance=ExtResource("5_85xla")]
 position = Vector2(772, 64)
-enemigos = Array[PackedScene]([ExtResource("6_6j0mu"), ExtResource("6_gmxfv"), ExtResource("7_66dup"), ExtResource("4_iqkp4"), ExtResource("9_66dup")])
-enemigos_por_oleada = 3
+enemigos = Array[PackedScene]([ExtResource("6_gmxfv"), ExtResource("7_66dup"), ExtResource("4_iqkp4"), ExtResource("6_6j0mu"), ExtResource("9_66dup")])
+cantidad_oleadas = 1
