@@ -14,7 +14,7 @@ const disparo = preload("res://audio/nigados.mp3")
 func _ready():
 	audioplayero.stream = disparo
 	sprite.play("quieto")
-	dano = Datos.calcular_danoescopeta
+	dano = Datos.calcular_danoescopeta()
 	sprite.speed_scale = Datos.calcular_jabon_en_gel()
 	sprite.animation_finished.connect(volver_a_quieto)
 

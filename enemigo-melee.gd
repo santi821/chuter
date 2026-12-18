@@ -44,7 +44,7 @@ func recibir_dano(cantidad):
 
 	if vida <= 0:
 		return
-	vida - cantidad
+	vida -= cantidad
 	if vida <= 0:
 		soltar_moneda()
 		queue_free()

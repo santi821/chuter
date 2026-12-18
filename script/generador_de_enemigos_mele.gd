@@ -21,8 +21,6 @@ func _ready() -> void:
 
 func iniciar_oleadas():
 	await esperar(2.0)
-	Datos.terminar_nivel()
-	get_tree().change_scene_to_file(Datos.LOBBY)
 
 	for oleada in range(cantidad_oleadas):
 		avisar("Oleada " + str(oleada + 1) + " / " + str(cantidad_oleadas))
@@ -42,7 +40,8 @@ func iniciar_oleadas():
 
 	avisar("¡Nivel completado!")
 	await esperar(3.0)
-	get_tree().change_scene_to_file("res://esenas/niveles/tienda.tscn")
+	Datos.terminar_nivel()                           # sube la dificultad y pasa al siguiente mapa
+	get_tree().change_scene_to_file(Datos.LOBBY)     # vuelve al lobby
 
 # Va alternando: uno de cada tipo, cada cual en su punto
 func generar(numero):

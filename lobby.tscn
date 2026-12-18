@@ -18,3 +18,4 @@ escena_destino = "uid://biqoksex3lt70"
 [node name="PuertaNivel" parent="." unique_id=584502673 instance=ExtResource("4_l7x6n")]
 position = Vector2(-61, -94)
 escena_destino = "uid://d3rpcrrrnlsaa"
+ir_al_nivel = true
