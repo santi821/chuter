@@ -1,13 +1,15 @@
 extends Control
 
 # Precios: se pueden cambiar desde el Inspector
-@export var precio_perdigones = 20
+@export var precio_perdigones = 30
 @export var precio_vida = 15
-@export var precio_dash = 10
-@export var precio_sandevistan = 25
+@export var precio_dash = 5
+@export var precio_sandevistan = 1
+@export var precio_JabonEnGel = 15
+@export var precio_danoescopeta = 10
 
-const NOMBRES = {"sandevistan": "Sandevistan +5 s", "vida": "Vida máxima +25", "perdigones": "Un perdigón más", "dash": "Recarga del dash -0.1 s"}
-const MAXIMOS = {"sandevistan": 10, "vida": 10, "perdigones": 7, "dash": 6}
+const NOMBRES = {"sandevistan": "Sandevistan +5 s", "vida": "Vida máxima +25", "perdigones": "Un perdigón más", "dash": "Recarga del dash -0.1 s", "jabonengel": "Recarga de la escopeta -0.1s", "danoescopeta": "daño de la escopeta + 5"}
+const MAXIMOS = {"sandevistan": 10, "vida": 10, "perdigones": 10, "dash": 7, "jabonengel": 10, "danoescopeta": 50,}
 
 var label_monedas = Label.new()
 var botones = {}   # guarda el botón de cada mejora
@@ -44,6 +46,10 @@ func precio(clave):
 			return precio_dash
 		"sandevistan":
 			return precio_sandevistan
+		"jabonengel":
+			return precio_JabonEnGel
+		"danoescopeta":
+			return precio_danoescopeta
 
 func comprar(clave):
 	Datos.monedas -= precio(clave)

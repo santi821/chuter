@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var velocidad = 600.0
-@export var dano = 10
+@export var danobala = 0
 
 func _ready():
 	body_entered.connect(al_chocar)
@@ -12,5 +12,5 @@ func _physics_process(delta):
 
 func al_chocar(body):
 	if body.has_method("recibir_dano"):
-		body.recibir_dano(dano)
+		body.recibir_dano(danobala)
 	queue_free()

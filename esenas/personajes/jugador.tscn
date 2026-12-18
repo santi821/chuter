@@ -565,7 +565,7 @@ wait_time = 0.05
 script = ExtResource("12_l1clw")
 
 [node name="SangreParti" parent="." unique_id=1475271455 instance=ExtResource("13_l1clw")]
-z_index = 25
+z_index = -69
 
 [node name="dash" type="Timer" parent="." unique_id=10692749]
 process_callback = 0

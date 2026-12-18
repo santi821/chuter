@@ -2,7 +2,7 @@ extends Node2D
 
 @export var bala_escena: PackedScene
 @export var apertura = 30.0   # ancho de la dispersión en grados
-
+@export var dano = 10
 var puede_disparar = true
 
 @onready var sprite = $AnimatedSprite2D
@@ -14,6 +14,8 @@ const disparo = preload("res://audio/nigados.mp3")
 func _ready():
 	audioplayero.stream = disparo
 	sprite.play("quieto")
+	dano = Datos.calcular_danoescopeta
+	sprite.speed_scale = Datos.calcular_jabon_en_gel()
 	sprite.animation_finished.connect(volver_a_quieto)
 
 func _process(_delta):
@@ -40,6 +42,7 @@ func disparar():
 		if cantidad > 1:
 			desvio = deg_to_rad(randf_range(-apertura / 2, apertura / 2))
 		bala.rotation = rotation + desvio
+		bala.danobala = dano
 		bala.velocidad *= randf_range(0.9, 1.1)   # no salen todas igual de rápido
 		get_tree().current_scene.add_child(bala)
 
