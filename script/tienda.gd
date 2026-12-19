@@ -7,11 +7,11 @@ extends Control
 @export var precio_sandevistan = 1
 @export var precio_JabonEnGel = 15
 @export var precio_danoescopeta = 10
+@export var precio_dineros = -10
 
-const NOMBRES = {"sandevistan": "Sandevistan +5 s", "vida": "Vida máxima +25", "perdigones": "Un perdigón más", "dash": "Recarga del dash -0.1 s", "jabonengel": "Recarga de la escopeta -0.1s", "danoescopeta": "daño de la escopeta + 5"}
-const MAXIMOS = {"sandevistan": 10, "vida": 10, "perdigones": 10, "dash": 7, "jabonengel": 10, "danoescopeta": 50}
+const NOMBRES = {"sandevistan": "Sandevistan +5 s", "vida": "Vida máxima +25", "perdigones": "Un perdigón más", "dash": "Recarga del dash -0.1 s", "jabonengel": "Recarga de la escopeta -0.1s", "danoescopeta": "daño de la escopeta + 5", "dineros": "+10 dineros (debug)"}
+const MAXIMOS = {"sandevistan": 10, "vida": 10, "perdigones": 10, "dash": 7, "jabonengel": 10, "danoescopeta": 50, "dineros": 50}
 
-var label_monedas = Label.new()
 var botones = {}   # guarda el botón de cada mejora
 
 func _ready():
@@ -21,7 +21,6 @@ func _ready():
 	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var caja = VBoxContainer.new()
 	centro.add_child(caja)
-	caja.add_child(label_monedas)
 
 	for clave in NOMBRES:
 		var boton = Button.new()
@@ -50,6 +49,8 @@ func precio(clave):
 			return precio_JabonEnGel
 		"danoescopeta":
 			return precio_danoescopeta
+		"dineros":
+			return precio_dineros
 
 func comprar(clave):
 	if Datos.monedas < precio(clave) or Datos.mejoras[clave] >= MAXIMOS[clave]:
@@ -59,7 +60,6 @@ func comprar(clave):
 	actualizar()
 
 func actualizar():
-	label_monedas.text = "Monedas: " + str(Datos.monedas)
 	for clave in botones:
 		var nivel = Datos.mejoras[clave]
 		botones[clave].text = "%s  (nivel %d) - %d monedas" % [NOMBRES[clave], nivel, precio(clave)]

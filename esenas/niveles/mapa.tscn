@@ -76,3 +76,5 @@ script = ExtResource("5_21j7e")
 position = Vector2(772, 64)
 enemigos = Array[PackedScene]([ExtResource("6_gmxfv"), ExtResource("7_66dup"), ExtResource("4_iqkp4"), ExtResource("6_6j0mu"), ExtResource("9_66dup")])
 cantidad_oleadas = 1
+
+[node name="Marker2D3" type="Marker2D" parent="genedador-de-enemigos" unique_id=1326582855]

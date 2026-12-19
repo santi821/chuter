@@ -1,7 +1,6 @@
 extends Node
 const LOBBY = "res://lobby.tscn"  # <- reemplazala por la que copiaste
 var niveles_superados = 0
-
 func calcular_multiplicador():
 	return int(pow(1, niveles_superados))   # 2 elevado a los niveles superados
 # Cambiá estas rutas por las de tus niveles, en orden
@@ -10,9 +9,16 @@ const NIVELES = [
 	"res://esenas/niveles/nivel_2.tscn",
 ]
 var nivel_actual = 0   # posición en la lista NIVELES
-var monedas = 0
-var mejoras = {"sandevistan": 0, "vida": 0, "perdigones": 0, "dash": 0, "jabonengel": 1, "danoescopeta": 0}   # nivel de cada mejora
-const MAXIMOS = {"sandevistan": 5, "vida": 10, "perdigones": 10, "dash": 7, "jabonengel": 10, "danoescopeta": 50}
+signal monedas_cambiaron(diferencia)   # avisa cuánto subió o bajó el dinero
+var silencioso = false                 # para cambiar monedas sin mostrar el texto
+var monedas = 0:
+	set (valor):
+		var diferencia = valor - monedas
+		monedas = valor
+		if diferencia !=0 and not silencioso:
+			monedas_cambiaron.emit(diferencia)
+var mejoras = {"sandevistan": 0, "vida": 0, "perdigones": 0, "dash": 0, "jabonengel": 1, "danoescopeta": 0, "dineros": 0}   # nivel de cada mejora
+const MAXIMOS = {"sandevistan": 5, "vida": 10, "perdigones": 10, "dash": 7, "jabonengel": 10, "danoescopeta": 50, "dineros": 100}
 const SLOW_MINIMO = 5.0   # nunca dura menos que esto
 
 func calcular_duracion_slow():
