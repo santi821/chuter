@@ -7,8 +7,6 @@
 
 [node name="lobby" type="Node2D" unique_id=1365065349]
 
-[node name="jugador" parent="." unique_id=938556221 instance=ExtResource("1_si3u6")]
-
 [node name="Contenevistan" parent="." unique_id=474483619 instance=ExtResource("2_o3ts2")]
 
 [node name="PuertaTienda" parent="." unique_id=604538105 instance=ExtResource("3_rnmne")]
@@ -19,3 +17,5 @@ escena_destino = "uid://biqoksex3lt70"
 position = Vector2(-61, -94)
 escena_destino = "uid://d3rpcrrrnlsaa"
 ir_al_nivel = true
+
+[node name="jugador" parent="." unique_id=938556221 instance=ExtResource("1_si3u6")]
