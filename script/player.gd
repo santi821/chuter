@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+
 @export var speed = 150.0
 @export var vida_maxima = 100
 @export var velocidad_dash = 600.0
@@ -8,6 +9,8 @@ extends CharacterBody2D
 @export var tiemposlow = false
 @export var espera_slow = 10.0      # descanso del sandevistan
 
+var armas = []          # lista de armas del jugador
+var arma_actual = 0     # cuál se está usando
 var ultima_direccion = "abajo"
 var vida = 100
 var direccion_dash = Vector2.ZERO
@@ -50,7 +53,8 @@ func _ready():
 	Tempo.timeout.connect(_on_timer_timeout)
 	boton_reintentar.pressed.connect(reintentar)
 	boton_salir.pressed.connect(salir)
-
+	armas = [escopeta, $ArmaMelee]
+	activar_arma(0)
 # Al salir del nivel, el tiempo vuelve a la normalidad
 func _exit_tree():
 	Engine.time_scale = 1.0
@@ -58,6 +62,9 @@ func _exit_tree():
 func _unhandled_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		empezar_dash()
+	if event.is_action_pressed("cambiar_arma"):
+		arma_actual = (arma_actual + 1) % armas.size()
+		activar_arma(arma_actual)
 	
 func empezar_dash():
 	if tiempo_espera > 0:
@@ -198,7 +205,8 @@ func create_afterimage():
 
 func _on_timer_timeout():
 	create_afterimage()
-	escopeta.create_afterimage()
+	if escopeta.visible:
+		escopeta.create_afterimage()
 
 func sumar_moneda(cantidad = 1):
 	Datos.monedas += cantidad
@@ -229,3 +237,10 @@ func ondashtimeout():
 	dash_image()
 # Elimina las balas enemigas que estén dentro de la zona
 # Elimina las balas enemigas que estén dentro de la zona
+# Muestra y activa el arma elegida; apaga las demás
+func activar_arma(indice):
+	for i in range(armas.size()):
+		var activa = (i == indice)
+		armas[i].visible = activa
+		armas[i].set_process(activa)
+		armas[i].set_physics_process(activa)
