@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://biqoksex3lt70"]
+
+[ext_resource type="Script" uid="uid://kn7l4agmivy7" path="res://script/tienda.gd" id="1_h6xqe"]
+[ext_resource type="PackedScene" uid="uid://detjrkjluloon" path="res://esenas/personajes/label_monedas.tscn" id="2_2d2bf"]
+
+[node name="Tienda" type="Control" unique_id=31524454]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h6xqe")
+
+[node name="LabelMonedas" parent="." unique_id=995758184 instance=ExtResource("2_2d2bf")]
+layout_mode = 0
+bajada = 2.5
+offset_inicio = Vector2(0, 0)

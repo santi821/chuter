@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://detjrkjluloon"]
+
+[ext_resource type="Script" uid="uid://w10fc3i72uvt" path="res://esenas/personajes/labelamonedas.gd" id="1_4rkd2"]
+
+[node name="LabelMonedas" type="Label" unique_id=995758184]
+offset_top = 27.0
+offset_right = 40.0
+offset_bottom = 50.0
+script = ExtResource("1_4rkd2")

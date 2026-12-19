@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c3pg8pjgpakau" path="res://esenas/arma y enemigos/bala.tscn" id="9_slrw4"]
 [ext_resource type="Script" uid="uid://bveh140rmjiww" path="res://script/datos.gd" id="12_l1clw"]
 [ext_resource type="Script" uid="uid://wa80obdgoalt" path="res://script/menu_pausa.gd" id="12_nrqcx"]
+[ext_resource type="PackedScene" uid="uid://detjrkjluloon" path="res://esenas/personajes/label_monedas.tscn" id="12_utg61"]
 [ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="13_l1clw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4fyi3"]
@@ -380,6 +381,8 @@ shape = SubResource("CapsuleShape2D_rxh4p")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=922807995]
 zoom = Vector2(4, 4)
+position_smoothing_enabled = true
+position_smoothing_speed = 35.0
 
 [node name="escopeta" type="Node2D" parent="." unique_id=1705201619]
 script = ExtResource("8_jpobe")
@@ -533,10 +536,7 @@ offset_bottom = 1430.0
 mouse_filter = 2
 color = Color(1, 0, 0, 0.08235294)
 
-[node name="LabelMonedas" type="Label" parent="CanvasLayer" unique_id=36464043]
-offset_top = 27.0
-offset_right = 40.0
-offset_bottom = 50.0
+[node name="LabelMonedas" parent="CanvasLayer" unique_id=995758184 instance=ExtResource("12_utg61")]
 
 [node name="LabelOleada" type="Label" parent="CanvasLayer" unique_id=2061400087]
 anchors_preset = 5

@@ -46,7 +46,6 @@ func _ready():
 
 	vida = vida_maxima
 	actualizar_label()
-	actualizar_monedas()
 	menu_muerte.hide()
 	Tempo.timeout.connect(_on_timer_timeout)
 	boton_reintentar.pressed.connect(reintentar)
@@ -203,10 +202,7 @@ func _on_timer_timeout():
 
 func sumar_moneda(cantidad = 1):
 	Datos.monedas += cantidad
-	actualizar_monedas()
 
-func actualizar_monedas():
-	label_monedas.text = "Monedas: " + str(Datos.monedas)
 
 func mostrar_oleada(texto):
 	label_oleada.text = texto
