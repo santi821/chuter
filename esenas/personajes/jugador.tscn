@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://k5ux5l351p7b" path="res://asset/coso de run18.png" id="7_nrqcx"]
 [ext_resource type="Texture2D" uid="uid://cverigshibqd2" path="res://asset/shotgun1-Sheet.png" id="8_6ctjm"]
 [ext_resource type="Script" uid="uid://c6e58pfobcjvt" path="res://script/escopeta.gd" id="8_jpobe"]
+[ext_resource type="PackedScene" uid="uid://clr21g8ptgjyy" path="res://esenas/arma y enemigos/arma_melee.tscn" id="8_utg61"]
 [ext_resource type="PackedScene" uid="uid://c3pg8pjgpakau" path="res://esenas/arma y enemigos/bala.tscn" id="9_slrw4"]
 [ext_resource type="Script" uid="uid://bveh140rmjiww" path="res://script/datos.gd" id="12_l1clw"]
 [ext_resource type="Script" uid="uid://wa80obdgoalt" path="res://script/menu_pausa.gd" id="12_nrqcx"]
@@ -366,7 +367,6 @@ font_size = 24
 [node name="jugador" type="CharacterBody2D" unique_id=938556221 groups=["jugador", "mostrar_oleada"]]
 collision_layer = 2
 script = ExtResource("1_kr5fo")
-vida_maxima = 110
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1745588712]
 z_index = 1
@@ -380,6 +380,9 @@ shape = SubResource("CapsuleShape2D_rxh4p")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=922807995]
 zoom = Vector2(4, 4)
+
+[node name="ArmaMelee" parent="." unique_id=940512089 instance=ExtResource("8_utg61")]
+z_index = 1
 
 [node name="escopeta" type="Node2D" parent="." unique_id=1705201619]
 script = ExtResource("8_jpobe")

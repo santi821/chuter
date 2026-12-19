@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://clr21g8ptgjyy"]
+
+[ext_resource type="Script" uid="uid://dj63i5c71qlog" path="res://script/arma_melee.gd" id="1_4com8"]
+[ext_resource type="Texture2D" uid="uid://tmnjtte1juh7" path="res://asset/espada.png" id="2_7j5ew"]
+[ext_resource type="Texture2D" uid="uid://dktwcmh7wqy3v" path="res://asset/espada2.0.png" id="2_gdj2f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o60x4"]
+atlas = ExtResource("2_gdj2f")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqltd"]
+atlas = ExtResource("2_7j5ew")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0k4de"]
+atlas = ExtResource("2_gdj2f")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wb3hw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o60x4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqltd")
+}],
+"loop": true,
+"name": &"atacar",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0k4de")
+}],
+"loop": false,
+"name": &"quieto",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7j5ew"]
+size = Vector2(46.268654, 32.83582)
+
+[node name="ArmaMelee" type="Node2D" unique_id=940512089]
+scale = Vector2(0.67, 0.67)
+script = ExtResource("1_4com8")
+dano = 13
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1825236801]
+position = Vector2(13.432835, 0)
+sprite_frames = SubResource("SpriteFrames_wb3hw")
+animation = &"atacar"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1295322228]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=723390572]
+position = Vector2(20.149254, -1.4925365)
+shape = SubResource("RectangleShape2D_7j5ew")

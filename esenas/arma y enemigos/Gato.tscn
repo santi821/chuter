@@ -166,8 +166,8 @@ _data = [Vector2(0.014285713, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.30337083), 0.0, 0
 point_count = 2
 
 [node name="Gato" type="CharacterBody2D" unique_id=2093886019]
-collision_layer = 8
-collision_mask = 129
+collision_layer = 12
+collision_mask = 133
 script = ExtResource("1_0xppk")
 moneda_escena = ExtResource("2_inkac")
 cadencia = 5.0
