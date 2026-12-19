@@ -17,6 +17,10 @@ config/features=PackedStringArray("4.6", "GL Compatibility")
 boot_splash/bg_color=Color(0.1, 0.1, 0.1, 1)
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://bb77y55u0s2pq"
+
 [autoload]
 
 panel_debug="*uid://lap5rp3uctx2"

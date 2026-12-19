@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://3u34aw6yfy3o"]
 
 [ext_resource type="Script" uid="uid://cv7g2g2pe22xi" path="res://script/puerta_a_la_tienda.gd" id="1_5djhr"]
-[ext_resource type="Texture2D" uid="uid://db54xyom2hq1q" path="res://icon.svg" id="1_rwvgi"]
+[ext_resource type="Texture2D" uid="uid://c158htxfmn7kl" path="res://script/tienda.png" id="2_5djhr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5djhr"]
-size = Vector2(128, 124)
+size = Vector2(8, 15)
 
 [node name="puerta-a-la-tienda" type="Area2D" unique_id=604538105]
-modulate = Color(0, 0, 0, 1)
+scale = Vector2(3, 3)
 collision_layer = 7
 collision_mask = 7
 script = ExtResource("1_5djhr")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1198348744]
-texture = ExtResource("1_rwvgi")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1024291318]
+texture = ExtResource("2_5djhr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1012749014]
-position = Vector2(-1, 0)
+position = Vector2(0, 7.5)
 shape = SubResource("RectangleShape2D_5djhr")
