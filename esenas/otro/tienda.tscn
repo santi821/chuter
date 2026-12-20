@@ -14,5 +14,5 @@ script = ExtResource("1_h6xqe")
 
 [node name="LabelMonedas" parent="." unique_id=995758184 instance=ExtResource("2_2d2bf")]
 layout_mode = 0
-bajada = 2.5
-offset_inicio = Vector2(0, 0)
+offset_top = 0.0
+offset_bottom = 23.0
