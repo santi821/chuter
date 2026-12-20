@@ -540,6 +540,7 @@ mouse_filter = 2
 color = Color(1, 0, 0, 0.08235294)
 
 [node name="LabelMonedas" parent="CanvasLayer" unique_id=995758184 instance=ExtResource("12_utg61")]
+offset_right = 115.0
 
 [node name="LabelOleada" type="Label" parent="CanvasLayer" unique_id=2061400087]
 anchors_preset = 5

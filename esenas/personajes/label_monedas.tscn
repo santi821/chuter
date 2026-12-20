@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://w10fc3i72uvt" path="res://esenas/personajes/labelamonedas.gd" id="1_4rkd2"]
 
-[node name="LabelMonedas" type="Label" unique_id=995758184]
+[node name="LabelMonedas" type="RichTextLabel" unique_id=307823852]
 offset_top = 27.0
-offset_right = 40.0
+offset_right = 136.0
 offset_bottom = 50.0
+bbcode_enabled = true
+fit_content = true
 script = ExtResource("1_4rkd2")
