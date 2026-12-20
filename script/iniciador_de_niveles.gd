@@ -18,8 +18,5 @@ func al_entrar(body):
 	var destino = escena_destino
 	if ir_al_nivel:
 		destino = Datos.NIVELES[Datos.nivel_actual]
-	print("Puerta ", name, " lleva a: ", destino)
-	if destino == "":
-		push_error("La puerta " + name + " no tiene escena de destino")
-		return
+	
 	get_tree().change_scene_to_file.call_deferred(destino)
