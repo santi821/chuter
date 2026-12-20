@@ -1,11 +1,11 @@
 extends Area2D
 
 # A qué escena lleva (se elige en el Inspector)
-@export_file("*.tscn") var escena_destino = ""
+@export_file("*.tscn") var escena_destino = "res://esenas/otro/tienda.tscn"
 # Si está activado, ignora la de arriba y lleva al nivel que te toca
 @export var ir_al_nivel = false
 
-var activa = false   # no deja entrar hasta que pase un momento
+var activa = true   # no deja entrar hasta que pase un momento
 
 func _ready():
 	body_entered.connect(al_entrar)

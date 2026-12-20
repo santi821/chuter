@@ -36,7 +36,7 @@ z_index = 4
 script = ExtResource("1_3y04y")
 bala_escena = ExtResource("2_8howr")
 apertura = 5.0
-dano_base = 2.0
+dano_base = 4.67
 cooldown = 0.2
 
 [node name="Punta" type="Marker2D" parent="." unique_id=1816692175]

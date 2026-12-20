@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c2rtwmdn1rx3o"]
 
 [ext_resource type="Script" uid="uid://df3b2ocoawci1" path="res://script/player.gd" id="1_kr5fo"]
-[ext_resource type="PackedScene" uid="uid://bqog2jwke5sk6" path="res://esenas/arma y enemigos/metralleta.tscn" id="2_86q10"]
+[ext_resource type="PackedScene" uid="uid://141oqdr8r0fx" path="res://esenas/arma y enemigos/metralleta.tscn" id="2_86q10"]
 [ext_resource type="Texture2D" uid="uid://dgooc710ett58" path="res://asset/16x32 Run-Sheet.png" id="2_rxh4p"]
 [ext_resource type="Texture2D" uid="uid://cywxy7pw177ao" path="res://asset/coso de run13.png" id="3_6ctjm"]
 [ext_resource type="Texture2D" uid="uid://bwalwlqaveohb" path="res://asset/coso de run14.png" id="4_jpobe"]
@@ -461,7 +461,6 @@ layout_mode = 2
 text = "soy un fracaso de persona"
 
 [node name="MenuPausa" type="Control" parent="CanvasLayer" unique_id=1172804447]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -469,6 +468,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("12_nrqcx")
+
+[node name="label-aviso" type="Label" parent="CanvasLayer/MenuPausa" unique_id=263310251]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "hola"
 
 [node name="Panel" type="Panel" parent="CanvasLayer/MenuPausa" unique_id=2011924925]
 layout_mode = 1

@@ -4,18 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://c158htxfmn7kl" path="res://script/tienda.png" id="2_5djhr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5djhr"]
-size = Vector2(8, 15)
+size = Vector2(25.666668, 28.666668)
 
 [node name="puerta-a-la-tienda" type="Area2D" unique_id=604538105]
 scale = Vector2(3, 3)
-collision_layer = 7
-collision_mask = 7
+collision_layer = 255
+collision_mask = 255
 script = ExtResource("1_5djhr")
-escena_destino = "uid://biqoksex3lt70"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1024291318]
 texture = ExtResource("2_5djhr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1012749014]
-position = Vector2(0, 7.5)
+position = Vector2(0.4999997, 0.66666603)
 shape = SubResource("RectangleShape2D_5djhr")
