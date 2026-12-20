@@ -53,7 +53,7 @@ func _ready():
 	Tempo.timeout.connect(_on_timer_timeout)
 	boton_reintentar.pressed.connect(reintentar)
 	boton_salir.pressed.connect(salir)
-	armas = [escopeta, $ArmaMelee]
+	armas = [escopeta, $ArmaMelee, $metralleta]
 	activar_arma(0)
 # Al salir del nivel, el tiempo vuelve a la normalidad
 func _exit_tree():

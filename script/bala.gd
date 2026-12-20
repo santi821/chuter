@@ -1,10 +1,12 @@
 extends Area2D
 
 @export var velocidad = 600.0
-var danobala = 10   # se actualiza en _ready con la mejora de daño
+var danobala = -1.0   # -1 significa "nadie me dijo cuánto daño hago"
 
 func _ready():
-	danobala = Datos.calcular_danoescopeta()   # con paréntesis, para que devuelva el número
+	# Solo usa el daño de la escopeta si el arma no mandó uno propio
+	if danobala < 0:
+		danobala = Datos.calcular_danoescopeta()
 	body_entered.connect(al_chocar)
 	get_tree().create_timer(2.0).timeout.connect(queue_free)
 
