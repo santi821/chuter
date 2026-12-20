@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bqog2jwke5sk6"]
+
+[ext_resource type="Script" uid="uid://pd0d12vl462v" path="res://script/metralleta.gd" id="1_3y04y"]
+[ext_resource type="PackedScene" uid="uid://c3pg8pjgpakau" path="res://esenas/arma y enemigos/bala.tscn" id="2_8howr"]
+[ext_resource type="Texture2D" uid="uid://ks0euixndrh6" path="res://vector full size.png" id="3_4tnjh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqltd"]
+atlas = ExtResource("3_4tnjh")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvq2c"]
+atlas = ExtResource("3_4tnjh")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wb3hw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqltd")
+}],
+"loop": true,
+"name": &"disparando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvq2c")
+}],
+"loop": true,
+"name": &"quieto",
+"speed": 5.0
+}]
+
+[node name="metralleta" type="Node2D" unique_id=547616070]
+z_index = 4
+script = ExtResource("1_3y04y")
+bala_escena = ExtResource("2_8howr")
+
+[node name="Punta" type="Marker2D" parent="." unique_id=1816692175]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1529622638]
+position = Vector2(1.9073486e-06, -5.9604645e-08)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_wb3hw")
+animation = &"disparando"

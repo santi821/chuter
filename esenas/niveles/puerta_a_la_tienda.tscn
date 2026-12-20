@@ -11,6 +11,7 @@ scale = Vector2(3, 3)
 collision_layer = 7
 collision_mask = 7
 script = ExtResource("1_5djhr")
+escena_destino = "uid://biqoksex3lt70"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1024291318]
 texture = ExtResource("2_5djhr")
