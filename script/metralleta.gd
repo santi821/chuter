@@ -1,9 +1,13 @@
 extends Node2D
 
 @export var bala_escena: PackedScene
-@export var apertura = 30.0   # ancho de la dispersión en grados
-@export var dano = 10
-var puede_disparar = true
+@export var apertura = 8.0       # ancho de la dispersión en grados
+@export var dano_base = 4.0        # daño propio de la metralleta (Inspector)
+@export var cooldown = 0.1       # segundos entre un disparo y otro
+
+var dano = 4                     # daño final, ya con la mejora
+var tiempo_disparo = 0.0
+var cooldown_real = 0.1
 
 @onready var sprite = $AnimatedSprite2D
 @onready var punta = $Punta
@@ -12,17 +16,21 @@ const disparo = preload("res://audio/nigados.mp3")
 @onready var jugador = get_parent()
 
 func _ready():
-	
-	sprite.play("quieto")
-	dano = Datos.calcular_danoescopeta()
-	sprite.speed_scale = Datos.calcular_jabon_en_gel()
-	sprite.animation_finished.connect(volver_a_quieto)
 
-func _process(_delta):
+	sprite.play("quieto")
+	# Daño propio + el bonus de la mejora de la tienda (sin el daño base de la escopeta)
+	dano = dano_base + (Datos.calcular_danoescopeta() - 10)
+	sprite.speed_scale = Datos.calcular_jabon_en_gel()
+	cooldown_real = cooldown / Datos.calcular_jabon_en_gel()
+	sprite.animation_finished.connect(volver_a_quieto)
+	print("Daño de la metralleta: ", dano)   # para comprobar
+
+func _process(delta):
 	look_at(get_global_mouse_position())
 	sprite.flip_v = abs(rotation) > PI / 2
+	tiempo_disparo -= delta
 
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and puede_disparar:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and tiempo_disparo <= 0:
 		disparar()
 	if jugador.ultima_direccion == "arriba":
 		sprite.z_index = -2
@@ -30,8 +38,8 @@ func _process(_delta):
 		sprite.z_index = 4
 
 func disparar():
+	tiempo_disparo = cooldown_real
 	
-	puede_disparar = true
 	sprite.play("disparando")
 
 	var cantidad = Datos.calcular_perdigones()
@@ -42,13 +50,12 @@ func disparar():
 		if cantidad > 1:
 			desvio = deg_to_rad(randf_range(-apertura / 2, apertura / 2))
 		bala.rotation = rotation + desvio
-		bala.danobala = dano
-		bala.velocidad *= randf_range(0.9, 1.1)   # no salen todas igual de rápido
+		bala.danobala = dano   # le manda SU daño a la bala
+		bala.velocidad *= randf_range(0.9, 1.1)
 		get_tree().current_scene.add_child(bala)
 
 func volver_a_quieto():
 	sprite.play("quieto")
-	puede_disparar = true
 
 func create_afterimage():
 	var rastro = Sprite2D.new()
