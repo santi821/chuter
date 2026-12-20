@@ -2,17 +2,13 @@ extends RichTextLabel
 
 var mostrado = 0
 var textotamano = 16
-var twin_numero: Tween
-@export var bajada = 20.0
-@export var offset_inicio = Vector2(50, 40)
+@export var bajada = 20.0                    # cuánto baja antes de volar al contador
+@export var offset_inicio = Vector2(0, 40)   # dónde nace el texto, respecto al destino
 
 func _ready():
 	mostrado = Datos.monedas
 	gato(16)
 	Datos.monedas_cambiaron.connect(_on_monedas_cambiaron)
-
-func calcular_destino():
-	return global_position + Vector2(get_content_width(), 0)
 
 func _on_monedas_cambiaron(diferencia):
 	var texto = Label.new()
@@ -20,7 +16,7 @@ func _on_monedas_cambiaron(diferencia):
 	texto.modulate = Color.YELLOW if diferencia > 0 else Color.RED
 	get_parent().add_child(texto)
 
-	var destino = calcular_destino()
+	var destino = global_position + Vector2(get_content_width(), 0)   # parte derecha del texto, donde está la guita
 	var inicio = destino + offset_inicio
 	texto.global_position = inicio
 
@@ -32,17 +28,10 @@ func _on_monedas_cambiaron(diferencia):
 	twin.parallel().tween_property(texto, "modulate:a", 0.0, 0.2)
 	twin.tween_callback(func():
 		mostrado += diferencia
-		texto.queue_free()
-		rebote())
-
-func rebote():
-	if twin_numero:
-		twin_numero.kill()
-	twin_numero = create_tween()
-	twin_numero.set_ignore_time_scale(true)
-	twin_numero.tween_method(gato, 16, 32, 0.15)
-	twin_numero.tween_method(gato, 32, 16, 0.15)
+		texto.queue_free())
+	twin.tween_method(gato, 16, 32, 0.05)
+	twin.tween_method(gato, 32, 16, 0.05)
 
 func gato(cantidadgato):
-	textotamano = int(cantidadgato)
-	text = "Dinero: [font_size=" + str(textotamano) + "]$" + str(mostrado) + "[/font_size]"
+	textotamano = cantidadgato
+	text = "Dinero: [font_size=" + str(int(textotamano)) + "]$" + str(mostrado) + "[/font_size]"
