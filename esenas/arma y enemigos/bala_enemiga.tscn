@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://df86qleqnwxhk"]
 
-[ext_resource type="Script" uid="uid://c1gker1pg7qvk" path="res://script/bala_enemiga.gd" id="1_w6f76"]
+[ext_resource type="Script" uid="uid://c1gker1pg7qvk" path="res://script/armas/bala_enemiga.gd" id="1_w6f76"]
 [ext_resource type="Texture2D" uid="uid://cq366cb3u54fa" path="res://asset/images.png" id="2_w6f76"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w6f76"]

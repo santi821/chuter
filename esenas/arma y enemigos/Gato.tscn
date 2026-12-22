@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bapgcb45td7h1"]
 
-[ext_resource type="Script" uid="uid://3vt268a63yry" path="res://esenas/arma y enemigos/gato.gd" id="1_0xppk"]
-[ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/moneda.tscn" id="2_inkac"]
+[ext_resource type="Script" uid="uid://3vt268a63yry" path="res://script/enemigoscript/gato.gd" id="1_0xppk"]
+[ext_resource type="PackedScene" uid="uid://7pmbdhrs2oph" path="res://esenas/particulas/explosion.tscn" id="2_e0s3m"]
+[ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/otro/moneda.tscn" id="2_inkac"]
 [ext_resource type="Texture2D" uid="uid://crfd0qm8si5r7" path="res://asset/Sprite-0001-Sheet.png" id="2_tclrc"]
 [ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="3_l6vmp"]
 [ext_resource type="Texture2D" uid="uid://c0gou8pxxwnun" path="res://asset/Spriteado01-Sheet.png" id="4_inkac"]
@@ -165,10 +166,11 @@ radius = 14.035668
 _data = [Vector2(0.014285713, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.30337083), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="Gato" type="CharacterBody2D" unique_id=2093886019]
+[node name="Gato" type="CharacterBody2D" unique_id=2093886019 groups=["enemigo"]]
 collision_layer = 12
 collision_mask = 133
 script = ExtResource("1_0xppk")
+explosion_escena = ExtResource("2_e0s3m")
 moneda_escena = ExtResource("2_inkac")
 cadencia = 5.0
 

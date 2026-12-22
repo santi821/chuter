@@ -1,5 +1,5 @@
 extends Node
-const LOBBY = "res://lobby.tscn"  # <- reemplazala por la que copiaste
+const LOBBY = "res://esenas/niveles/lobby.tscn"  # <- reemplazala por la que copiaste
 var niveles_superados = 0
 func calcular_multiplicador():
 	return int(pow(1, niveles_superados))   # 2 elevado a los niveles superados

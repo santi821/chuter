@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://ddtualdi1kjml"]
 
-[ext_resource type="Script" uid="uid://b5o0qpcgitgx6" path="res://script/main_menu.gd" id="1_fi7xo"]
-[ext_resource type="Script" uid="uid://cji71hy6nh6u3" path="res://script/play.gd" id="2_fnc5n"]
+[ext_resource type="Script" uid="uid://b5o0qpcgitgx6" path="res://script/mierda de menu que hizo el kirito/main_menu.gd" id="1_fi7xo"]
+[ext_resource type="Script" uid="uid://cji71hy6nh6u3" path="res://script/mierda de menu que hizo el kirito/play.gd" id="2_fnc5n"]
 [ext_resource type="FontFile" uid="uid://dl48u8q55wn5" path="res://funte/PixelifySans-VariableFont_wght.ttf" id="2_pudsk"]
-[ext_resource type="Script" uid="uid://hpacbnjb3sod" path="res://script/ajustes.gd" id="3_8r5ar"]
-[ext_resource type="Script" uid="uid://cqib3a0r4e6kl" path="res://script/COMOJUGAR.gd" id="4_8r5ar"]
+[ext_resource type="Script" uid="uid://hpacbnjb3sod" path="res://script/mierda de menu que hizo el kirito/ajustes.gd" id="3_8r5ar"]
+[ext_resource type="Script" uid="uid://cqib3a0r4e6kl" path="res://script/mierda de menu que hizo el kirito/COMOJUGAR.gd" id="4_8r5ar"]
 [ext_resource type="Script" uid="uid://ld10tcdb1pyo" path="res://script/quit.gd" id="4_fnc5n"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_lyo2f"]

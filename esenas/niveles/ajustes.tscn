@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cema7p2xjemnf"]
 
-[ext_resource type="Script" uid="uid://dq4j0fmrsnes4" path="res://script/atras.gd" id="1_2vy3v"]
-[ext_resource type="Script" uid="uid://cv6ovbewvyjf6" path="res://esenas/niveles/ajustes.gd" id="1_b8nof"]
+[ext_resource type="Script" uid="uid://dq4j0fmrsnes4" path="res://script/mierda de menu que hizo el kirito/atras.gd" id="1_2vy3v"]
+[ext_resource type="Script" uid="uid://cv6ovbewvyjf6" path="res://ajustes.gd" id="1_b8nof"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_falhe"]
 font_size = 35

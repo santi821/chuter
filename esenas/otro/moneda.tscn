@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dy8vaiedk2jay"]
+
+[ext_resource type="Script" uid="uid://3iyu6pnwc5c4" path="res://script/moneda.gd" id="1_am0pd"]
+[ext_resource type="Texture2D" uid="uid://ciigbmbyfjqka" path="res://asset/monedabien-Sheet.png" id="2_muydh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c08aa"]
+atlas = ExtResource("2_muydh")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_70rhd"]
+atlas = ExtResource("2_muydh")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d56n6"]
+atlas = ExtResource("2_muydh")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir285"]
+atlas = ExtResource("2_muydh")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8jew0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c08aa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_70rhd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d56n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ir285")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_32gkk"]
+radius = 4.0
+
+[node name="Moneda" type="Area2D" unique_id=568836720]
+collision_layer = 2048
+collision_mask = 7
+script = ExtResource("1_am0pd")
+
+[node name="animacionmoneda" type="AnimatedSprite2D" parent="." unique_id=1861695756]
+sprite_frames = SubResource("SpriteFrames_8jew0")
+autoplay = "default"
+frame_progress = 0.992211
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=621234745]
+shape = SubResource("CircleShape2D_32gkk")

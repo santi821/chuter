@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+@export var explosion_escena: PackedScene
 @export var moneda_escena: PackedScene   # acá va moneda.tscn
 @export var monedas_que_da = 7          # cuánto vale la moneda que suelta
 @onready var nigacast: RayCast2D = $RayCast2D
@@ -90,16 +90,21 @@ func recibir_dano(cantidad):
 		return
 	vida -= cantidad
 	if vida <= 0:
+		explosionar()
 		soltar_moneda()
 		queue_free()
 	
-
+func explosionar():
+	var explosion = explosion_escena.instantiate() 
+	explosion.position = global_position
+	get_tree().current_scene.add_child.call_deferred(explosion)
 func soltar_moneda():
-	var moneda = moneda_escena.instantiate()
-	moneda.valor = monedas_que_da
-	moneda.global_position = global_position
-	# deferred: no se puede crear una Area2D en medio de un choque de físicas
-	get_tree().current_scene.add_child.call_deferred(moneda)
+	for i in monedas_que_da:
+		var moneda = moneda_escena.instantiate()
+		moneda.valor = 1
+		moneda.global_position = global_position + Vector2.from_angle(randf() * TAU) * randf_range(8.0, 24.0)
+		# deferred: no se puede crear una Area2D en medio de un choque de físicas
+		get_tree().current_scene.add_child.call_deferred(moneda)
 func carlos():
 	while sprai.is_playing() and sprai.frame != 4:
 		await sprai.frame_changed

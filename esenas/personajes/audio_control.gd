@@ -2,6 +2,7 @@ extends Node
 
 var bus := AudioServer.get_bus_index("Musica")
 var mezcla := 0.0  # 0 = normal, 1 = Sandevistan
+var tween_audio: Tween
 
 func activar():
 	cambiar_a(1.0)
@@ -10,9 +11,11 @@ func desactivar():
 	cambiar_a(0.0)
 
 func cambiar_a(destino: float):
-	var tween := create_tween()
-	tween.set_speed_scale(1.0 / Engine.time_scale)
-	tween.tween_method(aplicar, mezcla, destino, 0.3)
+	if tween_audio:
+		tween_audio.kill()  # frena la transición anterior
+	tween_audio = create_tween()
+	tween_audio.set_ignore_time_scale(true)
+	tween_audio.tween_method(aplicar, mezcla, destino, 0.3)
 
 func aplicar(valor: float):
 	mezcla = valor

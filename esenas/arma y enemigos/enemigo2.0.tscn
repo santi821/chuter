@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hi8o00tdsrq5"]
 
 [ext_resource type="Script" uid="uid://cems3lblsewqx" path="res://enemigo-melee.gd" id="1_36gh0"]
-[ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/moneda.tscn" id="2_pgvqh"]
+[ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/otro/moneda.tscn" id="2_pgvqh"]
 [ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="3_36gh0"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o785c"]
@@ -10,7 +10,7 @@ load_path = "res://.godot/imported/pixelated-blue-sea-slug-crawling-on-transpare
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_36gh0"]
 size = Vector2(66, 22)
 
-[node name="enemigo" type="CharacterBody2D" unique_id=200992169]
+[node name="enemigo" type="CharacterBody2D" unique_id=200992169 groups=["enemigo"]]
 collision_layer = 12
 collision_mask = 133
 script = ExtResource("1_36gh0")

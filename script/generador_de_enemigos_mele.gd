@@ -1,15 +1,18 @@
 extends Node2D
 
-@export var enemigos: Array[PackedScene]   # cargá acá los 2 enemigos
+@export var enemigos: Array[PackedScene] = []   # cargá acá los enemigos
+@export var puntos: Array[Marker2D] = []        # lugares de aparición
 @export var cantidad_oleadas = 5
 @export var enemigos_por_oleada = 10
 @export var espera_entre_enemigos = 0.5
-@export var espera_entre_oleadas = 40.0
+@export var espera_entre_oleadas = 3.0
 
 var vivos = []   # enemigos de la oleada actual
 
 func _ready() -> void:
-	# Revisa que esté todo cargado antes de empezar
+	if enemigos.is_empty():
+		push_error("El generador no tiene enemigos cargados")
+		return
 	enemigos_por_oleada += Datos.niveles_superados   # +1 enemigo por nivel
 	iniciar_oleadas()
 
@@ -34,15 +37,17 @@ func iniciar_oleadas():
 
 	avisar("¡Nivel completado!")
 	await esperar(3.0)
-	Datos.terminar_nivel()                           # sube la dificultad y pasa al siguiente mapa
-	get_tree().change_scene_to_file(Datos.LOBBY)     # vuelve al lobby
+	Datos.terminar_nivel()
+	get_tree().change_scene_to_file(Datos.LOBBY)
 
-# Va alternando: uno de cada tipo, cada cual en su punto
+# Alterna los tipos de enemigo y elige un punto al azar
 func generar(numero):
 	var copia = enemigos[numero % enemigos.size()].instantiate()
-	var punto = get_child(numero % get_child_count())
+	var lugar: Node2D = self
+	if not puntos.is_empty():
+		lugar = puntos[numero % puntos.size()]
 	get_tree().current_scene.add_child(copia)
-	copia.global_position = punto.global_position
+	copia.global_position = lugar.global_position
 	vivos.append(copia)
 
 func esperar_que_mueran():
@@ -50,7 +55,6 @@ func esperar_que_mueran():
 		await esperar(0.5)
 		vivos = vivos.filter(func(e): return is_instance_valid(e))
 
-# Espera hasta que no quede ninguna moneda en el suelo
 func esperar_monedas():
 	await esperar(0.2)
 	while get_tree().get_nodes_in_group("moneda").size() > 0:

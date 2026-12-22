@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var duracion_dash = 0.15
 @export var espera_dash = 0.8
 @export var tiemposlow = false
+var camaralenta = false
 @export var espera_slow = 10.0      # descanso del sandevistan
 
 var armas = []          # lista de armas del jugador
@@ -33,12 +34,15 @@ const ugh = preload("res://audio/nigaga.mp3")
 @onready var audioplayer = $AudioStreamPlayer2D
 @onready var escopeta = $escopeta
 @onready var carlos = false
+@onready var viñeta = $"CanvasLayer/viñeta"
 @onready var menupausa = $CanvasLayer/MenuPausa
 @onready var sangre = $SangreParti
 @onready var cam = $Camera2D
 @onready var azul = $CanvasLayer/azul
 @onready var dashtime = $dash
+var audio_lento = false
 var twin_parpadeorigga : Tween
+
 func _ready():
 	dashtime.timeout.connect(ondashtimeout)
 	# Aplica las mejoras compradas
@@ -91,6 +95,13 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	animar(direction)
+	if camaralenta != audio_lento:  # CAMBIADO: solo cuando cambia
+		audio_lento = camaralenta
+		if camaralenta:
+			$AudioControl.activar()
+		else:
+			$AudioControl.desactivar()
+				
 
 func controlar_sandevistan(delta_real):
 	if tiemposlow:
@@ -100,16 +111,17 @@ func controlar_sandevistan(delta_real):
 			desactivar_sandevistan()
 	else:
 		tiempo_espera_slow -= delta_real
-		if tiempo_espera_slow <= 0 and Input.is_action_just_pressed("sandevistan"):
+		if tiempo_espera_slow <= 0 and Input.is_action_just_pressed("sandevistan") and not camaralenta:
 			activar_sandevistan()
 
 func activar_sandevistan():
-	$AudioControl.activar()
+	#$AudioControl.activar()
 	var taiwan = create_tween()
 	azul.visible = true
 	taiwan.tween_property(cam, "zoom", Vector2(3.9, 3.9), 0.05)
 	taiwan.tween_property(cam, "zoom", Vector2(4.2, 4.2), 0.1)
 	tiemposlow = true
+	camaralenta = true
 	tiempo_slow = Datos.calcular_duracion_slow()
 	Engine.time_scale = 0.2
 	speed = velocidad_base * 3
@@ -118,12 +130,13 @@ func activar_sandevistan():
 	Tempo.start()
 
 func desactivar_sandevistan():
-	$AudioControl.desactivar()
+	#$AudioControl.desactivar()
 	var taiwan = create_tween()
 	taiwan.tween_property(cam, "zoom", Vector2(3.9, 3.9), 0.05)
 	taiwan.tween_property(cam, "zoom", Vector2(4, 4), 0.3)
 	azul.visible = false
 	tiemposlow = false
+	camaralenta = false
 	tiempo_espera_slow = espera_slow
 	Engine.time_scale = 1.0
 	speed = velocidad_base
@@ -252,3 +265,12 @@ func activarelcodigorigga():
 	carlos = true
 func desactivarelcodigorigga():
 	carlos = false
+func viñetaenable():
+	var twin = create_tween()
+	twin.set_ignore_time_scale(true)
+	twin.tween_property(viñeta, "material:shader_parameter/alpha", 0.3, 0.3)
+func viñetadisable():
+	var twin = create_tween()
+	twin.set_ignore_time_scale(true)
+	twin.tween_property(viñeta, "material:shader_parameter/alpha", 0.05, 0.3)
+	viñeta.material.set_shader_parameter("alpha", 0.05)

@@ -12,7 +12,7 @@ var cooldown_real = 0.1
 @onready var sprite = $AnimatedSprite2D
 @onready var punta = $Punta
 const disparo = preload("res://audio/nigados.mp3")
-@onready var audioplayero = $AudioStreamPlayer2D
+#@onready var audioplayero = $AudioStreamPlayer2D
 @onready var jugador = get_parent()
 
 func _ready():

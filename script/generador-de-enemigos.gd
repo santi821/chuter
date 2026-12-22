@@ -4,8 +4,8 @@ extends Marker2D
 @export var cantidad_oleadas = 5           # cuántas oleadas hay
 @export var enemigos_por_oleada = 5       # enemigos en cada oleada
 @export var espera_entre_enemigos = 3    # segundos entre uno y otro
-@export var espera_entre_oleadas = 15.0000000001    # descanso después de matar a todos
-
+@export var espera_entre_oleadas = 3    # descanso después de matar a todos
+@export var puntos: Array[Marker2D] = []
 var vivos = []   # enemigos de la oleada actual
 
 func _ready() -> void:
@@ -33,8 +33,11 @@ func iniciar_oleadas():
 func generar():
 	var copia = escena.instantiate()
 	get_tree().current_scene.add_child(copia)
-	copia.global_position = global_position
-	vivos.append(copia)   # lo anota en la lista
+	var lugar: Marker2D = self
+	if not puntos.is_empty():
+		lugar = puntos.pick_random()
+	copia.global_position = lugar.global_position
+	vivos.append(copia)
 
 # Revisa cada medio segundo si todavía queda alguno
 func esperar_que_mueran():

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3pg8pjgpakau"]
 
-[ext_resource type="Script" uid="uid://dlb26vs81ado0" path="res://script/bala.gd" id="1_g7dkp"]
+[ext_resource type="Script" uid="uid://dlb26vs81ado0" path="res://script/armas/bala.gd" id="1_g7dkp"]
 [ext_resource type="Texture2D" uid="uid://b1qp5m8c167hr" path="res://asset/Sprite-0003.png" id="2_evaw7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g7dkp"]

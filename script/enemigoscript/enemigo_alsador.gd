@@ -77,11 +77,12 @@ func recibir_dano(cantidad):
 	
 
 func soltar_moneda():
-	var moneda = moneda_escena.instantiate()
-	moneda.valor = monedas_que_da
-	moneda.global_position = global_position
-	# deferred: no se puede crear una Area2D en medio de un choque de físicas
-	get_tree().current_scene.add_child.call_deferred(moneda)
+	for i in monedas_que_da:
+		var moneda = moneda_escena.instantiate()
+		moneda.valor = 1
+		moneda.global_position = global_position + Vector2.from_angle(randf() * TAU) * randf_range(8.0, 24.0)
+		# deferred: no se puede crear una Area2D en medio de un choque de físicas
+		get_tree().current_scene.add_child.call_deferred(moneda)
 func create_afterimage():
 	if isHitler:
 		return

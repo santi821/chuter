@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cwtpdpr3ycl0v"]
 
-[ext_resource type="Script" uid="uid://dilw5uudxqesf" path="res://generador-de-enemigos.gd" id="1_8smgp"]
+[ext_resource type="Script" uid="uid://dilw5uudxqesf" path="res://script/generador-de-enemigos.gd" id="1_8smgp"]
 [ext_resource type="PackedScene" uid="uid://c3hohovga5jhc" path="res://esenas/arma y enemigos/enemigo_alsador.tscn" id="2_u80wk"]
 
 [node name="generador-de-enemigos" type="Marker2D" unique_id=2111591851]

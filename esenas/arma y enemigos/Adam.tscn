@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cxq4jw7i1njp3"]
 
-[ext_resource type="Script" uid="uid://2i4ng46gyb7n" path="res://esenas/arma y enemigos/enemigo_alsador.gd" id="1_sidtm"]
-[ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/moneda.tscn" id="2_s1hjq"]
+[ext_resource type="Script" uid="uid://2i4ng46gyb7n" path="res://script/enemigoscript/enemigo_alsador.gd" id="1_sidtm"]
+[ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/otro/moneda.tscn" id="2_s1hjq"]
 [ext_resource type="PackedScene" uid="uid://df86qleqnwxhk" path="res://esenas/arma y enemigos/bala_enemiga.tscn" id="3_qt4ee"]
 [ext_resource type="Texture2D" uid="uid://b38cm7f7mq47s" path="res://asset/cyberpunk_2077_adam_smasher_png_by_fdr1027_di012za-414w-2x.png" id="4_sidtm"]
 [ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="5_umsul"]

@@ -9,13 +9,14 @@
 [ext_resource type="Texture2D" uid="uid://hf2nwwhoi56o" path="res://asset/coso de run17.png" id="6_nxvfy"]
 [ext_resource type="Texture2D" uid="uid://k5ux5l351p7b" path="res://asset/coso de run18.png" id="7_nrqcx"]
 [ext_resource type="Texture2D" uid="uid://cverigshibqd2" path="res://asset/shotgun1-Sheet.png" id="8_6ctjm"]
-[ext_resource type="Script" uid="uid://c6e58pfobcjvt" path="res://script/escopeta.gd" id="8_jpobe"]
+[ext_resource type="Script" uid="uid://c6e58pfobcjvt" path="res://script/armas/escopeta.gd" id="8_jpobe"]
 [ext_resource type="PackedScene" uid="uid://clr21g8ptgjyy" path="res://esenas/arma y enemigos/arma_melee.tscn" id="8_utg61"]
 [ext_resource type="PackedScene" uid="uid://c3pg8pjgpakau" path="res://esenas/arma y enemigos/bala.tscn" id="9_slrw4"]
 [ext_resource type="Script" uid="uid://bveh140rmjiww" path="res://script/datos.gd" id="12_l1clw"]
 [ext_resource type="Script" uid="uid://wa80obdgoalt" path="res://script/menu_pausa.gd" id="12_nrqcx"]
 [ext_resource type="PackedScene" uid="uid://detjrkjluloon" path="res://esenas/personajes/label_monedas.tscn" id="12_utg61"]
 [ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="13_l1clw"]
+[ext_resource type="Shader" uid="uid://sua4pgog2eci" path="res://esenas/personajes/viñeta.gdshader" id="15_hwnft"]
 [ext_resource type="Script" uid="uid://c01ymcw5j8vdw" path="res://esenas/personajes/audio_control.gd" id="17_53dn8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4fyi3"]
@@ -367,6 +368,20 @@ animations = [{
 [sub_resource type="LabelSettings" id="LabelSettings_nrqcx"]
 font_size = 24
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hwnft"]
+shader = ExtResource("15_hwnft")
+shader_parameter/alpha = 0.1
+shader_parameter/inner_radius = 0.0
+shader_parameter/outer_radius = 1.0
+shader_parameter/tint_color = Vector4(1, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4fyi3"]
+shader = ExtResource("15_hwnft")
+shader_parameter/alpha = 0.05
+shader_parameter/inner_radius = 0.0
+shader_parameter/outer_radius = 1.0
+shader_parameter/tint_color = Vector4(0, 0, 0, 1)
+
 [node name="jugador" type="CharacterBody2D" unique_id=938556221 groups=["jugador", "mostrar_oleada"]]
 collision_layer = 2
 script = ExtResource("1_kr5fo")
@@ -550,14 +565,17 @@ text = "MENU DE PAUSA"
 label_settings = SubResource("LabelSettings_nrqcx")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=218491605]
-visible = false
+modulate = Color(1, 0, 0, 1)
+self_modulate = Color(1, 0, 0, 1)
 z_index = 11
-offset_left = -321.0
-offset_top = -211.0
-offset_right = 2035.0
-offset_bottom = 1430.0
+material = SubResource("ShaderMaterial_hwnft")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-color = Color(1, 0, 0, 0.08235294)
+color = Color(1, 0, 0, 0)
 
 [node name="LabelMonedas" parent="CanvasLayer" unique_id=307823852 instance=ExtResource("12_utg61")]
 
@@ -577,6 +595,15 @@ offset_right = 1765.0
 offset_bottom = 1017.0
 mouse_filter = 2
 color = Color(0, 1, 1, 0.019607844)
+
+[node name="viñeta" type="ColorRect" parent="CanvasLayer" unique_id=2007373652]
+material = SubResource("ShaderMaterial_4fyi3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=342870544]
 
