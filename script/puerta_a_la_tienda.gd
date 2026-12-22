@@ -21,21 +21,17 @@ func _physics_process(_delta):
 	if Input.is_action_just_pressed("interactuar") and ir_al_nivel:
 		destino = Datos.NIVELES[Datos.nivel_actual]
 		get_tree().change_scene_to_file.call_deferred(destino)
-	elif Input.is_action_just_pressed("interactuar") and istienda:
-		$"../TiendaLayer".show()
-		$"../jugador".activarelcodigorigga()
-		tiendabierta = true
 	elif Input.is_action_just_pressed("interactuar") and tiendabierta:
 		$"../TiendaLayer".hide()
 		$"../jugador".desactivarelcodigorigga()
 		tiendabierta = false
+	elif Input.is_action_just_pressed("interactuar") and istienda and not tiendabierta:
+		$"../TiendaLayer".show()
+		$"../jugador".activarelcodigorigga()
+		tiendabierta = true
 func al_entrar(body):
 	if body.is_in_group("jugador"):
 		target_body = body
-
-func on_body_exited(body):
-	if body == target_body:
-		target_body = null
 	#if not activa or not body.is_in_group("jugador"):
 	#	return
 	#var destino = escena_destino
@@ -43,3 +39,7 @@ func on_body_exited(body):
 	#	destino = Datos.NIVELES[Datos.nivel_actual]
 	
 	#get_tree().change_scene_to_file.call_deferred(destino)
+func on_body_exited(body):
+	if body == target_body:
+		target_body = null
+		$"../TiendaLayer".hide()
