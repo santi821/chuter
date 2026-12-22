@@ -32,6 +32,7 @@ var tiempo_espera_slow = 0.0        # cuánto falta para usarlo otra vez
 const ugh = preload("res://audio/nigaga.mp3")
 @onready var audioplayer = $AudioStreamPlayer2D
 @onready var escopeta = $escopeta
+@onready var carlos = false
 @onready var menupausa = $CanvasLayer/MenuPausa
 @onready var sangre = $SangreParti
 @onready var cam = $Camera2D
@@ -74,7 +75,8 @@ func empezar_dash():
 	tiempo_espera = espera_dash
 
 func _physics_process(delta):
-	
+	if carlos == true:
+		return
 	tiempo_espera -= delta
 	controlar_sandevistan(delta / Engine.time_scale)   # segundos reales
 	var direction = Input.get_vector("izquierda", "derecha", "arriba", "abajo")
@@ -102,6 +104,7 @@ func controlar_sandevistan(delta_real):
 			activar_sandevistan()
 
 func activar_sandevistan():
+	$AudioControl.activar()
 	var taiwan = create_tween()
 	azul.visible = true
 	taiwan.tween_property(cam, "zoom", Vector2(3.9, 3.9), 0.05)
@@ -115,6 +118,7 @@ func activar_sandevistan():
 	Tempo.start()
 
 func desactivar_sandevistan():
+	$AudioControl.desactivar()
 	var taiwan = create_tween()
 	taiwan.tween_property(cam, "zoom", Vector2(3.9, 3.9), 0.05)
 	taiwan.tween_property(cam, "zoom", Vector2(4, 4), 0.3)
@@ -244,3 +248,7 @@ func activar_arma(indice):
 		armas[i].visible = activa
 		armas[i].set_process(activa)
 		armas[i].set_physics_process(activa)
+func activarelcodigorigga():
+	carlos = true
+func desactivarelcodigorigga():
+	carlos = false

@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var apertura = 70         # ancho del abanico en grados
 @export var bala_escena: PackedScene
 @export var vida = 30
+@export var daño = 10
 @export var velocidad = 60.0              # qué tan rápido camina
 @export var distancia_frenado = 100.0     # a cuántos px de vos se queda
 @export var distancia_vision = 300.0      # hasta dónde te detecta
@@ -47,7 +48,7 @@ func disparar():
 		if balas_por_disparo > 1:
 			desvio = deg_to_rad(randf_range(-apertura / 2, apertura / 2))   # dispersión al azar
 		bala.direccion = direccion_base.rotated(desvio)
-		bala.dano *= Datos.calcular_multiplicador()
+		bala.dano = daño * Datos.calcular_multiplicador()
 		get_tree().current_scene.add_child(bala)
 
 func recibir_dano(cantidad):

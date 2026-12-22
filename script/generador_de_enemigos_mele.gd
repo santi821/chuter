@@ -10,12 +10,6 @@ var vivos = []   # enemigos de la oleada actual
 
 func _ready() -> void:
 	# Revisa que esté todo cargado antes de empezar
-	if enemigos.is_empty():
-		push_error("Falta cargar los enemigos en el Inspector")
-		return
-	if get_child_count() == 0:
-		push_error("Falta agregar Marker2D como hijos del generador")
-		return
 	enemigos_por_oleada += Datos.niveles_superados   # +1 enemigo por nivel
 	iniciar_oleadas()
 

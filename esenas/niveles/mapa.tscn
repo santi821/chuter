@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://hi8o00tdsrq5" path="res://esenas/arma y enemigos/enemigo2.0.tscn" id="6_gmxfv"]
 [ext_resource type="PackedScene" uid="uid://c3hohovga5jhc" path="res://esenas/arma y enemigos/enemigo_alsador.tscn" id="7_66dup"]
 [ext_resource type="PackedScene" uid="uid://cxq4jw7i1njp3" path="res://esenas/arma y enemigos/Adam.tscn" id="9_66dup"]
+[ext_resource type="AudioStream" uid="uid://emh2ocng2gwx" path="res://audio/cyber_implant_in_my_butt.ogg" id="11_r0rih"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_07wwr"]
 texture = ExtResource("1_shl3t")
@@ -78,3 +79,9 @@ enemigos = Array[PackedScene]([ExtResource("6_gmxfv"), ExtResource("7_66dup"), E
 cantidad_oleadas = 1
 
 [node name="Marker2D3" type="Marker2D" parent="genedador-de-enemigos" unique_id=1326582855]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1737779031]
+stream = ExtResource("11_r0rih")
+volume_db = -15.0
+autoplay = true
+bus = &"Musica"
