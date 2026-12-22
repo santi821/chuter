@@ -29,8 +29,8 @@ func _on_monedas_cambiaron(diferencia):
 	twin.tween_callback(func():
 		mostrado += diferencia
 		texto.queue_free())
-	twin.tween_method(gato, 16, 32, 0.05)
-	twin.tween_method(gato, 32, 16, 0.05)
+	twin.tween_method(gato, 16, 20, 0.05)
+	twin.tween_method(gato, 20, 16, 0.05)
 
 func gato(cantidadgato):
 	textotamano = cantidadgato
