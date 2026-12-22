@@ -17,9 +17,9 @@ collision_mask = 133
 script = ExtResource("1_xncrb")
 moneda_escena = ExtResource("2_m7fq6")
 balas_por_disparo = 5
-apertura = 50
 bala_escena = ExtResource("2_6y3ur")
-vida = 35
+vida_minima = 30
+vida_maxima = 50
 cadencia = 3.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=575450129]

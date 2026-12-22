@@ -16,7 +16,8 @@ collision_mask = 133
 script = ExtResource("1_eo26a")
 moneda_escena = ExtResource("2_3mhmr")
 bala_escena = ExtResource("2_mfg5i")
-vida = 25
+vida_minima = 30
+vida_maxima = 50
 isHitler = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=405613203]

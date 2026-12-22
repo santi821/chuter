@@ -1,10 +1,12 @@
 extends CharacterBody2D
 @export var explosion_escena: PackedScene
 @export var moneda_escena: PackedScene   # acá va moneda.tscn
-@export var monedas_que_da = 7          # cuánto vale la moneda que suelta
+@export var monedas_que_da = 7           # cuántas monedas suelta
 @onready var nigacast: RayCast2D = $RayCast2D
 @onready var linea := $Line2D
-@export var vida = 60
+@export var vida_minima = 50             # lo mínimo que puede tener al nacer
+@export var vida_maxima = 70             # lo máximo que puede tener al nacer
+var vida = 60                            # la vida real; la sortea sortear_vida()
 @onready var damage_buffer = 0.0
 const dps := 5
 @onready var disparando = false
@@ -27,6 +29,7 @@ var tiempo_chispa = 0.0
 @export var largo_laser = 2000.0   # alcance real del rayo, independiente de la visión
 @export var tiempo_carga = 0.4     # segundos que tarda el láser en llegar a su largo completo
 var progreso_laser = 0.0   #0 = nada, 1 = si.
+
 func _ready():
 	laserparti.top_level = true
 	sprai.play("idle")
@@ -36,11 +39,19 @@ func _ready():
 	punto_mira = colision_jugador.global_position
 	tiempo_disparo = cadencia
 	tiempo.timeout.connect(_on_timer_timeout)
+	sortear_vida()
+
+# Elige una vida al azar entre vida_minima y vida_maxima
+func sortear_vida():
+	var minimo = min(vida_minima, vida_maxima)   # por si pusiste los valores al revés
+	var maximo = max(vida_minima, vida_maxima)
+	vida = randi_range(minimo, maximo)
 	vida *= Datos.calcular_multiplicador()
+
 func _physics_process(delta):
 	if jugador == null:
-		return
 		print("No hay jugador, nigga - gato")
+		return
 	punto_mira = punto_mira.lerp(colision_jugador.global_position, suavidad_mira * delta)
 	var dir = global_position.direction_to(punto_mira)
 	nigacast.target_position = nigacast.to_local(global_position + dir * 600)
@@ -71,11 +82,9 @@ func _physics_process(delta):
 			if damage_buffer >= 1.0:
 				var whole_damage := int(damage_buffer)
 				collider.recibir_dano(whole_damage)
-				damage_buffer -= whole_damage 
+				damage_buffer -= whole_damage
 	else:
 		damage_buffer = 0.0 # Resets leftover fractional damage when the ray misses
-	
-
 
 func recibir_dano(cantidad):
 	sangre.restart()
@@ -85,7 +94,7 @@ func recibir_dano(cantidad):
 	#if vida <= 20 and vida > 10:
 		#sprai.texture =
 	#elif vida <= 10:
-		#sprai.texture = 
+		#sprai.texture =
 	if vida <= 0:
 		return
 	vida -= cantidad
@@ -93,11 +102,12 @@ func recibir_dano(cantidad):
 		explosionar()
 		soltar_moneda()
 		queue_free()
-	
+
 func explosionar():
-	var explosion = explosion_escena.instantiate() 
+	var explosion = explosion_escena.instantiate()
 	explosion.position = global_position
 	get_tree().current_scene.add_child.call_deferred(explosion)
+
 func soltar_moneda():
 	for i in monedas_que_da:
 		var moneda = moneda_escena.instantiate()
@@ -105,6 +115,7 @@ func soltar_moneda():
 		moneda.global_position = global_position + Vector2.from_angle(randf() * TAU) * randf_range(8.0, 24.0)
 		# deferred: no se puede crear una Area2D en medio de un choque de físicas
 		get_tree().current_scene.add_child.call_deferred(moneda)
+
 func carlos():
 	while sprai.is_playing() and sprai.frame != 4:
 		await sprai.frame_changed
@@ -114,12 +125,15 @@ func carlos():
 	if recargando == false:
 		recargando = true
 		tiempo.start()
+
 func lineareset():
 	linea.set_point_position(1, Vector2.ZERO)
 	laserparti.emitting = false
-	progreso_laser = 0.0 
+	progreso_laser = 0.0
+
 func _on_timer_timeout():
 	recargando = false #este es el cooldown despues de disparar maldito rojo
+
 func hacerlinea_rigga():
 	var punto_final: Vector2
 	if nigacast.is_colliding():
@@ -135,6 +149,7 @@ func hacerlinea_rigga():
 			crear_chispas(punto_final, nigacast.get_collision_normal())
 		else:
 			crear_chispas(punto_final)   # piso
+
 func crear_chispas(pos: Vector2, normal := Vector2.ZERO):
 	var s = laserparti.duplicate()
 	s.one_shot = true

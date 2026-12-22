@@ -38,7 +38,7 @@ offset_left = -312.0
 offset_right = 312.0
 offset_bottom = 125.0
 grow_horizontal = 2
-text = "CHUTER"
+text = "CHUTER .."
 label_settings = SubResource("LabelSettings_lyo2f")
 horizontal_alignment = 1
 
