@@ -8,7 +8,7 @@ extends CharacterBody2D
 @export var vida_maxima = 70             # lo máximo que puede tener al nacer
 var vida = 60                            # la vida real; la sortea sortear_vida()
 @onready var damage_buffer = 0.0
-const dps := 8
+const dps := 5
 @onready var disparando = false
 var punto_mira = Vector2.ZERO
 @export var suavidad_mira = 3.0   # más bajo = más retraso

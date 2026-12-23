@@ -34,4 +34,5 @@ color = Color(0.9737231, 0.9737273, 0.8569788, 1)
 color_ramp = SubResource("Gradient_407dd")
 
 [node name="Timer" type="Timer" parent="." unique_id=953538807]
-wait_time = 8.0
+wait_time = 4.0
+ignore_time_scale = true
