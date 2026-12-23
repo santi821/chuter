@@ -76,9 +76,8 @@ script = ExtResource("5_21j7e")
 [node name="genedador-de-enemigos" parent="." unique_id=323203036 node_paths=PackedStringArray("puntos") instance=ExtResource("5_85xla")]
 position = Vector2(772, 64)
 enemigos = Array[PackedScene]([ExtResource("6_gmxfv"), ExtResource("7_66dup"), ExtResource("4_iqkp4"), ExtResource("6_6j0mu"), ExtResource("9_66dup")])
-puntos = [NodePath("../Marker2D"), NodePath("../Marker2D2"), NodePath("../Marker2D3")]
-cantidad_oleadas = 3
-enemigos_por_oleada = 4
+puntos = [NodePath("../Marker2D"), NodePath("../Marker2D2"), NodePath("../Marker2D3"), NodePath("../Marker2D4"), NodePath("../Marker2D5"), NodePath("../Marker2D6"), NodePath("../Marker2D7"), NodePath("../Marker2D8"), NodePath("../Marker2D9"), NodePath("../Marker2D10"), NodePath("../Marker2D11")]
+enemigos_por_oleada = 3
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1737779031]
 stream = ExtResource("11_r0rih")
@@ -94,3 +93,27 @@ position = Vector2(568, -86)
 
 [node name="Marker2D3" type="Marker2D" parent="." unique_id=1654331879]
 position = Vector2(615, 300)
+
+[node name="Marker2D4" type="Marker2D" parent="." unique_id=796828420]
+position = Vector2(407, -111)
+
+[node name="Marker2D5" type="Marker2D" parent="." unique_id=38946783]
+position = Vector2(789, -114)
+
+[node name="Marker2D6" type="Marker2D" parent="." unique_id=1561790910]
+position = Vector2(673, -6)
+
+[node name="Marker2D7" type="Marker2D" parent="." unique_id=128430915]
+position = Vector2(772, 245)
+
+[node name="Marker2D8" type="Marker2D" parent="." unique_id=318924123]
+position = Vector2(510, 5)
+
+[node name="Marker2D9" type="Marker2D" parent="." unique_id=683168445]
+position = Vector2(470, 199)
+
+[node name="Marker2D10" type="Marker2D" parent="." unique_id=161186111]
+position = Vector2(635, 168)
+
+[node name="Marker2D11" type="Marker2D" parent="." unique_id=1638963214]
+position = Vector2(860, 291)

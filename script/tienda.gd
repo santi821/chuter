@@ -7,7 +7,7 @@ extends Control
 @export var precio_sandevistan = 1
 @export var precio_JabonEnGel = 15
 @export var precio_danoescopeta = 10
-@export var precio_dineros = -10
+@export var precio_dineros = -50
 
 const NOMBRES = {"sandevistan": "Sandevistan +5 s", "vida": "Vida máxima +25", "perdigones": "Un perdigón más", "dash": "Recarga del dash -0.1 s", "jabonengel": "Recarga de la escopeta -0.1s", "danoescopeta": "daño de la escopeta + 5", "dineros": "+10 dineros (debug)"}
 const MAXIMOS = {"sandevistan": 10, "vida": 10, "perdigones": 10, "dash": 7, "jabonengel": 10, "danoescopeta": 50, "dineros": 50}
