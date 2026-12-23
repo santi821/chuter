@@ -7,5 +7,5 @@
 [node name="generardor-de-enemigos-en-general" type="Node2D" unique_id=323203036]
 script = ExtResource("1_tl0ow")
 enemigos = Array[PackedScene]([ExtResource("2_cgaj5"), ExtResource("3_5f0mc")])
-cantidad_oleadas = 2
-enemigos_por_oleada = 2
+cantidad_oleadas = 1
+enemigos_por_oleada = 1
