@@ -565,6 +565,7 @@ text = "MENU DE PAUSA"
 label_settings = SubResource("LabelSettings_nrqcx")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=218491605]
+visible = false
 modulate = Color(1, 0, 0, 1)
 self_modulate = Color(1, 0, 0, 1)
 z_index = 11

@@ -42,7 +42,7 @@ func continuar():
 func reiniciar():
 	get_tree().paused = false
 	Datos.reiniciar()
-	get_tree().change_scene_to_file(Datos.NIVELES[0])
+	get_tree().change_scene_to_file("res://esenas/niveles/lobby.tscn")
 
 func ir_al_menu():
 	get_tree().paused = false

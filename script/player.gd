@@ -199,7 +199,7 @@ func morir():
 func reintentar():
 	get_tree().paused = false
 	Datos.reiniciar()
-	get_tree().change_scene_to_file(Datos.NIVELES[0])   # vuelve al primer nivel
+	get_tree().change_scene_to_file("res://esenas/niveles/lobby.tscn")   # vuelve al primer nivel
 
 func salir():
 	get_tree().quit()
