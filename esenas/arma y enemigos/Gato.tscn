@@ -200,7 +200,7 @@ position = Vector2(8.1, 5.1)
 points = PackedVector2Array(0, 0, 0, 0)
 width = 3.0
 width_curve = SubResource("Curve_inkac")
-default_color = Color(1, 0.2518391, 0.26406804, 1)
+default_color = Color(4.415934, 1.2388557, 1.2902716, 1)
 
 [node name="Tiempo" type="Timer" parent="." unique_id=1503357934]
 wait_time = 3.0
