@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://bveh140rmjiww" path="res://script/datos.gd" id="12_l1clw"]
 [ext_resource type="Script" uid="uid://wa80obdgoalt" path="res://script/menu_pausa.gd" id="12_nrqcx"]
 [ext_resource type="PackedScene" uid="uid://detjrkjluloon" path="res://esenas/personajes/label_monedas.tscn" id="12_utg61"]
+[ext_resource type="FontFile" uid="uid://dl48u8q55wn5" path="res://funte/PixelifySans-VariableFont_wght.ttf" id="13_4fyi3"]
 [ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="13_l1clw"]
 [ext_resource type="Shader" uid="uid://sua4pgog2eci" path="res://esenas/personajes/viñeta.gdshader" id="15_hwnft"]
 [ext_resource type="Script" uid="uid://c01ymcw5j8vdw" path="res://esenas/personajes/audio_control.gd" id="17_53dn8"]
@@ -363,6 +364,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tr3f3"]
+bg_color = Color(0.38223636, 1.753959, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_slrw4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nrqcx"]
@@ -427,8 +431,12 @@ animation = &"disparando"
 process_mode = 3
 
 [node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=1939559225]
-offset_right = 475.0
-offset_bottom = 28.0
+offset_right = 362.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("13_4fyi3")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/background = SubResource("StyleBoxFlat_tr3f3")
 value = 100.0
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=900589166]
@@ -445,13 +453,14 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/MenuMuerte" unique_id=989622324]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.3137255, 0.05882353, 0.05882353, 1)
+color = Color(1, 0, 0, 0)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MenuMuerte" unique_id=768540614]
 layout_mode = 1
@@ -596,6 +605,7 @@ offset_bottom = 23.0
 grow_horizontal = 2
 
 [node name="azul" type="ColorRect" parent="CanvasLayer" unique_id=323261231]
+visible = false
 offset_left = -502.0
 offset_top = -402.0
 offset_right = 1765.0
@@ -604,6 +614,7 @@ mouse_filter = 2
 color = Color(0, 1, 1, 0.019607844)
 
 [node name="viñeta" type="ColorRect" parent="CanvasLayer" unique_id=2007373652]
+visible = false
 material = SubResource("ShaderMaterial_4fyi3")
 anchors_preset = 15
 anchor_right = 1.0
