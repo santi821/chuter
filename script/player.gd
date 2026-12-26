@@ -25,6 +25,7 @@ var tiempo_espera_slow = 0.0        # cuánto falta para usarlo otra vez
 @onready var label_monedas = $CanvasLayer/LabelMonedas
 @onready var sprite = $AnimatedSprite2D
 @onready var label = $CanvasLayer/Label
+@onready var barradevida = $CanvasLayer/ProgressBar
 @onready var menu_muerte = $CanvasLayer/MenuMuerte
 @onready var boton_reintentar = $CanvasLayer/MenuMuerte/VBoxContainer/BotonReintentar
 @onready var boton_salir = $CanvasLayer/MenuMuerte/VBoxContainer/BotonSalir
@@ -184,7 +185,8 @@ func recibir_dano(cantidad):
 		menupausa.vidabaja()
 
 func actualizar_label():
-	label.text = "Vida: " + str(max(vida, 0))
+	barradevida.max_value = vida_maxima
+	barradevida.value = int(max(vida, 0))
 	if vida > 35:
 		menupausa.vidaalta()
 
