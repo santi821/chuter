@@ -22,5 +22,5 @@ func aplicar(valor: float):
 	var pitch: AudioEffectPitchShift = AudioServer.get_bus_effect(bus, 0)
 	var reverb: AudioEffectReverb = AudioServer.get_bus_effect(bus, 1)
 	pitch.pitch_scale = lerp(1.0, 0.85, valor)
-	reverb.wet = lerp(0.0, 1.0, valor)
+	reverb.wet = lerp(0.0, 0.5, valor)
 	AudioServer.set_bus_volume_db(bus, lerp(0.0, -7.0, valor))

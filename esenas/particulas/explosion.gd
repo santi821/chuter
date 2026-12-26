@@ -92,4 +92,4 @@ func _on_timer_timeout():
 	queue_free()
 func _draw():
 	var colision = $CollisionShape2D
-	draw_circle(colision.position, colision.shape.radius, Color(1, 0.5, 0, 0.4))
+	draw_circle(colision.position, colision.shape.radius, Color(18.892, 9.912, 0.0, 0.4))
