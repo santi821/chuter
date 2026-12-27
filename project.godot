@@ -34,6 +34,8 @@ window/size/mode=3
 
 mostrar_oleada=""
 enemigo=""
+contenevistan=""
+entorno=""
 
 [input]
 

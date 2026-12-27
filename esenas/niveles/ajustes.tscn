@@ -105,6 +105,11 @@ layout_mode = 2
 layout_mode = 2
 text = "Pantalla Completa"
 
+[node name="carlos" type="CheckBox" parent="VBoxContainer" unique_id=1104499928]
+layout_mode = 2
+text = "graficos peruanos
+"
+
 [node name="BotonAplicar" type="Button" parent="VBoxContainer" unique_id=616264697]
 layout_mode = 2
 size_flags_horizontal = 0

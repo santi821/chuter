@@ -14,7 +14,7 @@ const RESOLUCIONES = [
 @onready var pantalla_completa = find_child("PantallaCompleta", true, false)
 @onready var boton_aplicar = find_child("BotonAplicar", true, false)
 @onready var boton_volver = find_child("BotonVolver", true, false)
-
+@onready var carlos = find_child("carlos", true, false)
 func _ready():
 	print_tree_pretty()
 
@@ -28,6 +28,7 @@ func _ready():
 	pantalla_completa.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 
 	slider_volumen.value_changed.connect(al_cambiar_volumen)
+	carlos.pressed.connect(carlos2)
 	boton_aplicar.pressed.connect(aplicar_cambios)
 	if boton_volver:
 		boton_volver.pressed.connect(volver)
@@ -46,6 +47,10 @@ func aplicar_cambios():
 
 	if pantalla_completa.button_pressed:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-
+func carlos2():
+	get_viewport().use_hdr_2d = false
+	var we = get_tree().get_first_node_in_group("entorno")
+	if we:
+		we.environment.queue_free()
 func volver():
 	get_tree().change_scene_to_file("res://menu_principal.tscn")

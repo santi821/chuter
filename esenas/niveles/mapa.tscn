@@ -100,5 +100,5 @@ position = Vector2(568, -86)
 [node name="Marker2D3" type="Marker2D" parent="." unique_id=1654331879]
 position = Vector2(615, 300)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1609568016]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1609568016 groups=["entorno"]]
 environment = SubResource("Environment_r0rih")
