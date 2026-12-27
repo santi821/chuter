@@ -42,10 +42,16 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_32gkk"]
 radius = 4.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_am0pd"]
+radius = 46.270943
+
 [node name="Moneda" type="Area2D" unique_id=568836720]
+modulate = Color(1.353256, 1.353256, 1.353256, 1)
+z_index = -1
 collision_layer = 2048
 collision_mask = 7
 script = ExtResource("1_am0pd")
+velocidad_iman = 200.0
 
 [node name="animacionmoneda" type="AnimatedSprite2D" parent="." unique_id=1861695756]
 sprite_frames = SubResource("SpriteFrames_8jew0")
@@ -54,3 +60,10 @@ frame_progress = 0.992211
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=621234745]
 shape = SubResource("CircleShape2D_32gkk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1002569368]
+collision_layer = 0
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=157880522]
+shape = SubResource("CircleShape2D_am0pd")

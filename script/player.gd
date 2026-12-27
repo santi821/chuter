@@ -45,6 +45,7 @@ var audio_lento = false
 var twin_parpadeorigga : Tween
 
 func _ready():
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	dashtime.timeout.connect(ondashtimeout)
 	# Aplica las mejoras compradas
 	vida_maxima = Datos.calcular_vida_maxima()

@@ -365,7 +365,6 @@ animations = [{
 }]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tr3f3"]
-bg_color = Color(0.38223636, 1.753959, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4fyi3"]
 bg_color = Color(0.382, 1.754, 0, 1)
@@ -407,7 +406,6 @@ shape = SubResource("CapsuleShape2D_rxh4p")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=922807995]
 zoom = Vector2(4, 4)
-position_smoothing_enabled = true
 position_smoothing_speed = 35.0
 
 [node name="ArmaMelee" parent="." unique_id=940512089 instance=ExtResource("8_utg61")]
