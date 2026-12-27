@@ -365,7 +365,7 @@ animations = [{
 }]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tr3f3"]
-bg_color = Color(0.38223636, 1.753959, 0, 1)
+bg_color = Color(0.32688296, 7.6407565e-07, 3.6098064e-07, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4fyi3"]
 bg_color = Color(0.382, 1.754, 0, 1)
