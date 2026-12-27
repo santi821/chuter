@@ -36,6 +36,7 @@ mostrar_oleada=""
 enemigo=""
 contenevistan=""
 entorno=""
+particulas=""
 
 [input]
 

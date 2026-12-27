@@ -205,7 +205,7 @@ default_color = Color(4.415934, 1.2388557, 1.2902716, 1)
 [node name="Tiempo" type="Timer" parent="." unique_id=1503357934]
 wait_time = 3.0
 
-[node name="laserparti" type="CPUParticles2D" parent="." unique_id=259456812]
+[node name="laserparti" type="CPUParticles2D" parent="." unique_id=259456812 groups=["particulas"]]
 modulate = Color(1, 0.2509804, 0.2627451, 1)
 emitting = false
 amount = 15

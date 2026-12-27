@@ -50,7 +50,10 @@ func aplicar_cambios():
 func carlos2():
 	get_viewport().use_hdr_2d = false
 	var we = get_tree().get_first_node_in_group("entorno")
+	var partic = get_tree().get_nodes_in_group("particulas")
+	if partic:
+		partic.queue_free()
 	if we:
-		we.environment.queue_free()
+		we.queue_free()
 func volver():
 	get_tree().change_scene_to_file("res://menu_principal.tscn")

@@ -5,7 +5,7 @@ offsets = PackedFloat32Array(0.32352942, 0.49019608, 0.5686275, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
 metadata/_snap_count = 2
 
-[node name="SangreParti" type="CPUParticles2D" unique_id=1475271455]
+[node name="SangreParti" type="CPUParticles2D" unique_id=1475271455 groups=["particulas"]]
 emitting = false
 amount = 20
 lifetime = 0.5
