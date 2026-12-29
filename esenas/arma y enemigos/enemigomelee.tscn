@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://hi8o00tdsrq5"]
 
-[ext_resource type="Script" uid="uid://cems3lblsewqx" path="res://enemigo-melee.gd" id="1_36gh0"]
-[ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/otro/moneda.tscn" id="2_pgvqh"]
-[ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="3_36gh0"]
+[ext_resource type="Script" uid="uid://cems3lblsewqx" path="res://enemigo-melee.gd" id="1_sqv0m"]
+[ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/otro/moneda.tscn" id="2_7la8x"]
+[ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="3_lqbbq"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o785c"]
 load_path = "res://.godot/imported/pixelated-blue-sea-slug-crawling-on-transparent-background-in-game-style-underwater-creature-png.png-a2d41edf4e90f0c640fc9d6bbf6534cd.ctex"
@@ -13,11 +13,10 @@ size = Vector2(66, 22)
 [node name="enemigo" type="CharacterBody2D" unique_id=200992169 groups=["enemigo"]]
 collision_layer = 12
 collision_mask = 133
-script = ExtResource("1_36gh0")
-moneda_escena = ExtResource("2_pgvqh")
+script = ExtResource("1_sqv0m")
+moneda_escena = ExtResource("2_7la8x")
+monedas_que_da = 30
 velocidad = 100.0
-distancia_vision = 300.0
-dano_ataque = 5
 distancia_ataque = 25.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=283132889]
@@ -30,4 +29,4 @@ shape = SubResource("RectangleShape2D_36gh0")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=520769205]
 
-[node name="SangreParti" parent="." unique_id=1475271455 instance=ExtResource("3_36gh0")]
+[node name="SangreParti" parent="." unique_id=1475271455 instance=ExtResource("3_lqbbq")]

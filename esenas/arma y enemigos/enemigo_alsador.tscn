@@ -15,6 +15,7 @@ collision_layer = 12
 collision_mask = 133
 script = ExtResource("1_eo26a")
 moneda_escena = ExtResource("2_3mhmr")
+monedas_que_da = 40
 bala_escena = ExtResource("2_mfg5i")
 vida_minima = 30
 vida_maxima = 50

@@ -185,6 +185,7 @@ func recibir_dano(cantidad):
 		menupausa.vidabaja()
 
 func actualizar_label():
+	label.text = str(max(vida, 0))
 	barradevida.max_value = vida_maxima
 	barradevida.value = int(max(vida, 0))
 	if vida > 35:

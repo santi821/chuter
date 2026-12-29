@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://detjrkjluloon" path="res://esenas/personajes/label_monedas.tscn" id="12_utg61"]
 [ext_resource type="FontFile" uid="uid://dl48u8q55wn5" path="res://funte/PixelifySans-VariableFont_wght.ttf" id="13_4fyi3"]
 [ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="13_l1clw"]
+[ext_resource type="FontFile" uid="uid://d2efqnq7f2a0m" path="res://funtesmejores/este vamos a usar.ttf" id="14_tr3f3"]
 [ext_resource type="Shader" uid="uid://sua4pgog2eci" path="res://esenas/personajes/viñeta.gdshader" id="15_hwnft"]
 [ext_resource type="Script" uid="uid://c01ymcw5j8vdw" path="res://esenas/personajes/audio_control.gd" id="17_53dn8"]
 
@@ -369,9 +370,19 @@ animations = [{
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4fyi3"]
 bg_color = Color(0.382, 1.754, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_4fyi3"]
+font = ExtResource("14_tr3f3")
+font_size = 27
+font_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_slrw4"]
+font = ExtResource("14_tr3f3")
+
+[sub_resource type="LabelSettings" id="LabelSettings_kx0je"]
+font = ExtResource("14_tr3f3")
 
 [sub_resource type="LabelSettings" id="LabelSettings_nrqcx"]
+font = ExtResource("14_tr3f3")
 font_size = 24
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hwnft"]
@@ -440,13 +451,17 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/background = SubResource("StyleBoxFlat_tr3f3")
 theme_override_styles/fill = SubResource("StyleBoxFlat_4fyi3")
 value = 100.0
+show_percentage = false
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=900589166]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 159.0
+offset_top = -3.0
+offset_right = 231.0
+offset_bottom = 30.0
+text = "100"
+label_settings = SubResource("LabelSettings_4fyi3")
 
 [node name="MenuMuerte" type="Control" parent="CanvasLayer" unique_id=791181810]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -486,10 +501,12 @@ label_settings = SubResource("LabelSettings_slrw4")
 
 [node name="BotonReintentar" type="Button" parent="CanvasLayer/MenuMuerte/VBoxContainer" unique_id=1232698224]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("14_tr3f3")
 text = "reintentarlo"
 
 [node name="BotonSalir" type="Button" parent="CanvasLayer/MenuMuerte/VBoxContainer" unique_id=2135608985]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("14_tr3f3")
 text = "soy un fracaso de persona"
 
 [node name="MenuPausa" type="Control" parent="CanvasLayer" unique_id=1172804447]
@@ -516,6 +533,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "hola"
+label_settings = SubResource("LabelSettings_kx0je")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/MenuPausa" unique_id=2011924925]
 layout_mode = 1
@@ -551,18 +569,22 @@ theme_override_constants/separation = 13
 
 [node name="BotonContinuar" type="Button" parent="CanvasLayer/MenuPausa/CenterContainer/VBoxContainer" unique_id=1261257281]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("14_tr3f3")
 text = "continuar"
 
 [node name="BotonReiniciar" type="Button" parent="CanvasLayer/MenuPausa/CenterContainer/VBoxContainer" unique_id=1307645718]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("14_tr3f3")
 text = "reiniciar"
 
 [node name="BotonMenu" type="Button" parent="CanvasLayer/MenuPausa/CenterContainer/VBoxContainer" unique_id=1463846517]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("14_tr3f3")
 text = "salir al menu"
 
 [node name="BotonSalir" type="Button" parent="CanvasLayer/MenuPausa/CenterContainer/VBoxContainer" unique_id=1065798529]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("14_tr3f3")
 text = "salir al escritorio"
 
 [node name="Label" type="Label" parent="CanvasLayer/MenuPausa" unique_id=1618094009]

@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://lap5rp3uctx2" path="res://script/mierda de menu que hizo el kirito/panel_debug.gd" id="5_21j7e"]
 [ext_resource type="PackedScene" uid="uid://b7aakdcu02et3" path="res://esenas/arma y enemigos/generardor-de-enemigos-en-general.tscn" id="5_85xla"]
 [ext_resource type="PackedScene" uid="uid://bapgcb45td7h1" path="res://esenas/arma y enemigos/Gato.tscn" id="6_6j0mu"]
-[ext_resource type="PackedScene" uid="uid://hi8o00tdsrq5" path="res://esenas/arma y enemigos/enemigo2.0.tscn" id="6_gmxfv"]
+[ext_resource type="PackedScene" uid="uid://hi8o00tdsrq5" path="res://esenas/arma y enemigos/enemigomelee.tscn" id="6_gmxfv"]
 [ext_resource type="PackedScene" uid="uid://c3hohovga5jhc" path="res://esenas/arma y enemigos/enemigo_alsador.tscn" id="7_66dup"]
 [ext_resource type="PackedScene" uid="uid://cxq4jw7i1njp3" path="res://esenas/arma y enemigos/Adam.tscn" id="9_66dup"]
 [ext_resource type="AudioStream" uid="uid://emh2ocng2gwx" path="res://audio/cyber_implant_in_my_butt.ogg" id="11_r0rih"]
