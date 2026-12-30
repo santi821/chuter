@@ -178,7 +178,9 @@ cadencia = 5.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=848967646]
 scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_si5n7")
-animation = &"idle"
+animation = &"atack"
+frame = 18
+frame_progress = 1.0
 offset = Vector2(-3, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1539627496]

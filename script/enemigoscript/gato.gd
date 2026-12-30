@@ -8,6 +8,8 @@ extends CharacterBody2D
 @export var vida_maxima = 70             # lo máximo que puede tener al nacer
 var vida = 60                            # la vida real; la sortea sortear_vida()
 @onready var damage_buffer = 0.0
+@export var datos: EnemigoData
+var tiempo_fantasma = 0.0
 const dps := 8
 @onready var disparando = false
 var punto_mira = Vector2.ZERO
@@ -31,6 +33,14 @@ var tiempo_chispa = 0.0
 var progreso_laser = 0.0   #0 = nada, 1 = si.
 
 func _ready():
+	if datos:
+		vida = datos.vida
+		velocidad = datos.velocidad
+		monedas_que_da = datos.monedas_que_da
+		if datos.sprite_frames:
+			sprai.sprite_frames = datos.sprite_frames
+		if datos.material:
+			sprai.material = datos.material
 	laserparti.top_level = true
 	sprai.play("idle")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING   # para juegos vistos desde arriba
@@ -85,6 +95,11 @@ func _physics_process(delta):
 				damage_buffer -= whole_damage
 	else:
 		damage_buffer = 0.0 # Resets leftover fractional damage when the ray misses
+	if datos == null or not datos.fantasmas:
+		return
+	tiempo_fantasma -= delta
+	if tiempo_fantasma <= 0:
+		tiempo_fantasma = randf_range(0.3, 1.2)   # cada cuánto sale uno, al azar
 
 func recibir_dano(cantidad):
 	sangre.restart()
@@ -161,3 +176,18 @@ func crear_chispas(pos: Vector2, normal := Vector2.ZERO):
 		s.rotation = normal.angle()   # las chispas salen rebotando de la pared
 	s.emitting = true
 	s.finished.connect(s.queue_free)
+func crear_fantasma():
+	var f = Sprite2D.new()
+	f.texture = sprai.sprite_frames.get_frame_texture(sprai.animation, sprai.frame)
+	f.flip_h = sprai.flip_h
+	f.centered = sprai.centered
+	f.offset = sprai.offset
+	f.modulate = Color(1, 0.1, 0.1, 0.7)           # rojo
+	f.material = sprai.material                     # el mismo glitch, para que se vea roto
+	get_tree().current_scene.add_child(f)
+	f.global_position = sprai.global_position + Vector2(randf_range(-14, 14), randf_range(-10, 10))
+	f.global_scale = sprai.global_scale
+
+	var twin = f.create_tween()                     # ojo: f.create_tween, no create_tween
+	twin.tween_property(f, "modulate:a", 0.0, randf_range(0.15, 0.4))
+	twin.tween_callback(f.queue_free)

@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://boidq64j5q5cu"]
+
+[ext_resource type="Shader" uid="uid://w4n5xchov52l" path="res://carlos.gdshader" id="1_wrmkx"]
+
+[sub_resource type="Gradient" id="Gradient_ky522"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_f3bt2"]
+frequency = 1.0
+fractal_weighted_strength = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ky522"]
+width = 256
+height = 5
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_f3bt2")
+color_ramp = SubResource("Gradient_ky522")
+
+[resource]
+shader = ExtResource("1_wrmkx")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_ky522")
+shader_parameter/scroll_speed = Vector2(0.01, 0)

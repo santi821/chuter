@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="chuter"
-config/version="1.00001"
+config/version="0.1"
 run/main_scene="uid://ddtualdi1kjml"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 boot_splash/bg_color=Color(0.1, 0.1, 0.1, 1)
@@ -28,6 +28,8 @@ Datos="*uid://bveh140rmjiww"
 
 [display]
 
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/size/mode=3
 
 [global_group]

@@ -3,11 +3,25 @@
 [ext_resource type="Script" uid="uid://2i4ng46gyb7n" path="res://script/enemigoscript/enemigo_alsador.gd" id="1_sidtm"]
 [ext_resource type="PackedScene" uid="uid://dy8vaiedk2jay" path="res://esenas/otro/moneda.tscn" id="2_s1hjq"]
 [ext_resource type="PackedScene" uid="uid://df86qleqnwxhk" path="res://esenas/arma y enemigos/bala_enemiga.tscn" id="3_qt4ee"]
+[ext_resource type="Shader" uid="uid://d0k5dwr77r4u6" path="res://esenas/arma y enemigos/carlos.gdshader" id="4_nbhwk"]
 [ext_resource type="Texture2D" uid="uid://b38cm7f7mq47s" path="res://asset/cyberpunk_2077_adam_smasher_png_by_fdr1027_di012za-414w-2x.png" id="4_sidtm"]
 [ext_resource type="PackedScene" uid="uid://o8tq5gkprr4f" path="res://esenas/particulas/sangre_parti.tscn" id="5_umsul"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xg1kp"]
 size = Vector2(32.22222, 72.22222)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nbhwk"]
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_60ami"]
+width = 528
+height = 20
+noise = SubResource("FastNoiseLite_nbhwk")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nbhwk"]
+shader = ExtResource("4_nbhwk")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_60ami")
+shader_parameter/scroll_speed = Vector2(0.003, 0)
 
 [node name="Enemigo-Adam-Smasher" type="CharacterBody2D" unique_id=1832696806]
 scale = Vector2(0.9, 0.9)
@@ -28,6 +42,7 @@ position = Vector2(0.55555636, -0.5555566)
 shape = SubResource("RectangleShape2D_xg1kp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=676034956]
+material = SubResource("ShaderMaterial_nbhwk")
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("4_sidtm")
 
