@@ -378,9 +378,6 @@ font_color = Color(0, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_slrw4"]
 font = ExtResource("14_tr3f3")
 
-[sub_resource type="LabelSettings" id="LabelSettings_kx0je"]
-font = ExtResource("14_tr3f3")
-
 [sub_resource type="LabelSettings" id="LabelSettings_nrqcx"]
 font = ExtResource("14_tr3f3")
 font_size = 24
@@ -462,6 +459,7 @@ text = "100"
 label_settings = SubResource("LabelSettings_4fyi3")
 
 [node name="MenuMuerte" type="Control" parent="CanvasLayer" unique_id=791181810]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -518,22 +516,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("12_nrqcx")
-
-[node name="label-aviso" type="Label" parent="CanvasLayer/MenuPausa" unique_id=263310251]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "hola"
-label_settings = SubResource("LabelSettings_kx0je")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/MenuPausa" unique_id=2011924925]
 layout_mode = 1
